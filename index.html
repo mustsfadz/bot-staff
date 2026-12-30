@@ -1304,16 +1304,88 @@ body:has(#notice-box[open]){overflow:hidden}
 #nt-compose input:not([type=checkbox]),#nt-compose select,#nt-compose textarea{box-sizing:border-box;width:100%;max-width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--foreground);background:var(--card);border:1px solid var(--border);padding:10px;border-radius:10px;resize:vertical}
 #nt-compose #nt-preview-label{display:block}
 #nt-compose input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
-#nt-banner{margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:12px}
-#nt-banner[hidden]{display:none}
-#nt-banner span{flex:1 1 170px;font-size:13px}
-#nt-banner button{font:inherit;font-size:13px;background:var(--muted);color:var(--foreground);border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+
 @media(max-width:900px){.header-actions{gap:6px}.header-container{padding-inline:10px}.header-actions .user-info{display:none}.logo-text h1{font-size:15px}.logo-section{gap:6px}}
 @media(max-width:490px){.header-actions .theme-toggle,.header-actions .logout-btn,#nt-bell{width:36px;height:36px}.logo-icon{width:34px;height:34px;flex-shrink:0}.logo-text h1{font-size:13px}.logo-text p{font-size:11px}.header-container{gap:4px;height:64px}
 #notice-box{width:100%;height:100%;height:100dvh;max-height:100%;border-radius:0}
 .nt-head{padding:calc(12px + env(safe-area-inset-top)) 12px 12px}.nt-body{padding:12px 12px calc(16px + env(safe-area-inset-bottom))}.nt-tools{gap:4px}}
 @media(max-width:350px){.logo-section .logo-icon{display:none}#notice-box .nt-tools button{padding-inline:6px;font-size:12px}}
 @media print{#notice-box,#nt-banner{display:none!important}}
+
+/* صفحة الخدمات وصندوق الإشعارات */
+#nt-gate{color:var(--foreground);background:var(--card);margin:auto;border:1px solid var(--border);border-radius:24px;width:min(390px,calc(100% - 32px));max-width:100%;max-height:calc(100dvh - 32px);padding:24px 20px;text-align:center;box-shadow:0 24px 70px #001c4140;overflow:auto}
+#nt-gate::backdrop{background:#062844a8;backdrop-filter:blur(8px)}
+#nt-gate svg{display:block;box-sizing:content-box;width:30px;height:30px;padding:16px;background:#e0f2fe;color:#036795;margin:0 auto 14px;border-radius:20px}
+#nt-gate h2{font-size:20px;line-height:1.5}
+#nt-reason{font-size:15px;line-height:1.85;margin:10px 0 20px;color:var(--muted-foreground)}
+#nt-gate button{font:700 15px var(--font-main);border-radius:13px;min-height:48px;width:100%;color:white;background:#036795;border:0;cursor:pointer}
+#nt-gate #nt-exit{background:var(--muted);color:var(--foreground);margin-top:9px}
+html:has(:is(#nt-gate,#notice-box)[open]),body:has(#nt-gate[open]){overflow:hidden;overscroll-behavior:none}
+#notice-box[open]{display:flex;flex-direction:column;padding:0;overflow:hidden;position:fixed;inset:0}
+.nt-head{flex:none;position:static}
+.nt-body{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px}
+#nt-tabs{position:sticky;top:0;background:var(--background);z-index:2;padding:8px 0;border-bottom:1px solid var(--border)}
+#notice-box .nt-body{padding-top:0}
+#nt-inbox{padding-top:10px}
+#nt-compose,#nt-compose label,.nt-item summary{grid-template-columns:minmax(0,1fr)}
+#nt-compose input[type=datetime-local]{appearance:none;min-height:48px}
+#nt-compose input::-webkit-date-and-time-value{text-align:right;min-width:0}
+#nt-items,#nt-history{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.nt-item{margin:0}
+.nt-item summary strong{font-size:16px;line-height:1.7}
+#notice-box .nt-item p{font-size:15px;line-height:1.9}
+#notice-box .nt-tools button,#notice-box #nt-tabs button,#notice-box #nt-submit{min-height:44px}
+#notice-box #nt-submit{font-size:16px}
+#nt-inbox .nt-tools{display:grid;grid-template-columns:1.35fr 1fr .85fr;gap:5px}
+#notice-box #nt-inbox .nt-tools button{margin:0;padding-inline:2px}
+.nt-device{padding:12px;gap:8px}
+.nt-device>div{flex:1 1 146px}
+#notice-box #nt-opt{color:var(--muted-foreground);font-size:12px;background:var(--card);border-color:var(--border);padding-inline:9px}
+#app-container{min-height:100dvh;max-width:100%}
+.main,.services-grid,.service-wrapper,.service-card,.service-card-content,.logo-section,.logo-text,.header-container,.user-info,.footer-container{min-width:0}
+.service-wrapper>*{max-width:100%}
+.user-name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:14rem}
+@media(max-width:740px),(max-height:510px) and (orientation:landscape){
+ #notice-box[open]{margin:0;inset:auto;left:0;top:var(--nt-top,0px);width:100%;max-width:100%;height:100vh;height:var(--nt-size,100dvh);max-height:none;border-radius:0;font-size:15px}
+ .nt-head,.nt-body{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .nt-head{padding-block:calc(10px + env(safe-area-inset-top)) 10px}
+ .nt-body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ #notice-box #nt-close{width:44px;height:44px}
+ .nt-head h2{font-size:18px}
+ #notice-box .nt-tools button,#notice-box #nt-tabs button{font-size:clamp(12px,3.55vw,15px)}
+}
+@media(max-height:510px){.nt-head{padding-block:5px}.nt-head p{display:none}#nt-tabs{position:static}}
+@media(max-width:900px){
+ .header-container,.main,.footer-container{padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .header-container{gap:6px;min-height:66px;height:auto;padding-block:8px}
+ .header-actions{flex:none;gap:5px}
+ .header-actions .theme-toggle,.header-actions .logout-btn,#nt-bell{height:42px;width:42px}
+ .logo-text h1{font-size:clamp(13px,3.55vw,16px);line-height:1.5}
+ .logo-text p{font-size:11px}
+ .logo-text svg,.welcome-top-row svg,.category-tab svg{width:16px;height:16px;flex:none;vertical-align:middle}
+ .main{padding-block:14px 22px}
+ .welcome-banner{padding:16px;margin-bottom:14px;border-radius:18px;background:linear-gradient(118deg,#055883,#087f9c);box-shadow:0 6px 14px #03679516}
+ .welcome-title{font-size:clamp(18px,5vw,23px);line-height:1.55;overflow-wrap:anywhere;margin:0}
+ .welcome-top-row{gap:7px;margin-bottom:8px}
+ .welcome-badge,.welcome-date-badge{font-size:12px;padding:3px 8px}
+ .category-filter-bar{flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;overflow:visible}
+ .category-tab{flex:1 1 39%;border-radius:12px;min-height:44px;justify-content:center;font-size:13px;white-space:normal;gap:5px;padding:6px}
+ .category-tab.active{background:#036795;color:white}
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .service-card{padding:13px 12px;font-family:inherit;box-shadow:0 2px 5px #0f172a08}
+ .service-card:hover{transform:none}
+ .service-card-content{gap:11px}
+ .service-icon{width:44px;height:44px;box-shadow:none}
+ .service-icon svg{width:22px;height:22px}
+ .service-title{font-size:15px;margin-bottom:2px}
+ .service-desc{white-space:normal;font-size:13px;overflow-wrap:anywhere}
+ .footer-container{flex-wrap:wrap;text-align:center;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:680px){.services-grid{grid-template-columns:minmax(0,1fr)}.session-timer-badge{display:none}}
+@media(max-width:455px){.welcome-badge{display:none}.welcome-date-badge{padding:0;background:none}.logo-icon{width:32px;height:32px}}
+@media(max-width:375px){.logo-section .logo-icon{display:none}.header-actions{gap:4px}.header-actions .theme-toggle,.header-actions .logout-btn,#nt-bell{width:40px;height:40px}.category-tab{font-size:12px}}
+#notice-box.short-view #nt-tabs{position:static}#notice-box.short-view .nt-head{padding-block:5px}#notice-box.short-view #nt-sub{display:none}
+@media print{#nt-gate,#notice-box[open]{display:none!important}}
 
 </style>
 </head>
@@ -1384,7 +1456,7 @@ body:has(#notice-box[open]){overflow:hidden}
               </div>
     </div>
 
-    <div id="nt-banner" hidden><span>فعّل إشعارات الشركة على جهازك الشخصي لتصلك التنبيهات حتى بعد إغلاق التطبيق.</span><button id="nt-enable">إعداد الإشعارات</button><button id="nt-later">لاحقًا</button></div>
+
     <!-- تصفية الخدمات -->
     <div class="category-filter-bar">
       <button class="category-tab active" onclick="filterCategory('all', this)"><i data-lucide="layout-grid"></i><span>جميع الخدمات</span></button>
@@ -1920,6 +1992,13 @@ body:has(#notice-box[open]){overflow:hidden}
      منطق البرمجة والعمليات (JavaScript Engine)
      ========================================================================== -->
 <!-- صندوق الإشعارات وإدارة الرسائل -->
+<dialog id="nt-gate" dir="rtl" aria-labelledby="nt-required" aria-describedby="nt-reason">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a3 3 0 0 0 4 0"/></svg>
+  <h2 id="nt-required">الإشعارات مطلوبة للدخول</h2>
+  <p id="nt-reason" role="status"></p>
+  <button type="button" id="nt-accept" hidden>تفعيل الإشعارات</button>
+  <button type="button" id="nt-exit">تسجيل الخروج</button>
+</dialog>
 <dialog id="notice-box" dir="rtl" aria-labelledby="nt-title">
   <div class="nt-head">
     <div><h2 id="nt-title">صندوق الإشعارات</h2><p id="nt-sub"></p></div>
@@ -1933,7 +2012,7 @@ body:has(#notice-box[open]){overflow:hidden}
     <section id="nt-inbox">
       <div class="nt-device">
         <div><strong>إشعارات هذا الجهاز</strong><p id="nt-hint"></p></div>
-        <button class="nt-primary" id="nt-opt" hidden>تفعيل الإشعارات</button>
+        <button id="nt-opt">إيقاف وتسجيل الخروج</button>
       </div>
       <div class="nt-tools"><button id="nt-filter" aria-pressed="false">غير المقروءة</button><button id="nt-all">قراءة الكل</button><button id="nt-reload">تحديث</button></div>
       <div id="nt-items"></div>
@@ -2432,7 +2511,7 @@ async function handleLogin(event) {
         localStorage.setItem('rememberMe', 'true');
         localStorage.setItem('appVersion', APP_VERSION);
       }
-      showToast(`مرحباً ${currentUser.name}`, 'success');
+
       showApp();
     } else {
       errorEl.textContent = data.error || 'بيانات الدخول غير صحيحة';
@@ -2455,6 +2534,9 @@ function handleLogout(message = 'تم تسجيل الخروج') {
   sessionExpiresAt = 0;
   closeSalaryAnalyticsModal();
   staffNotices.stop();
+  document.querySelectorAll('.modal-overlay.active').forEach(m=>m.classList.remove('active'));
+  closeAdminSalaryModal();
+  clearInterval(sessionIntervalId);
   currentUser = null;
   ['currentUser','rememberMe','appVersion','sessionExpiresAt','monthsCache','darkMode'].forEach(key=>localStorage.removeItem(key));
   document.getElementById('login-number').value = '';
@@ -2465,10 +2547,17 @@ function handleLogout(message = 'تم تسجيل الخروج') {
 }
 
 function showApp() {
+  if(!currentUser)return;
+  document.getElementById('login-page').classList.add('hidden');
+  document.getElementById('app-container').classList.remove('active');
+  staffNotices.start();
+}
+
+function revealApp() {
   document.getElementById('login-page').classList.add('hidden');
   document.getElementById('app-container').classList.add('active');
   if (currentUser) {
-    staffNotices.start();
+    filterCategory('all',document.querySelector('.category-tab'));
     document.getElementById('header-user-name').textContent = currentUser.name;
     document.getElementById('welcome-user-name').textContent = currentUser.name;
     const isAdmin = currentUser.role === 'admin',
@@ -3877,7 +3966,7 @@ const staffNotices=(()=>{
     }else cards(onlyUnread?rows.filter(r=>!r.read):rows);
   }
   async function refresh(loud=false){
-    if(!active()||reading)return;
+    if(!active()||!ready||reading)return;
     const job=++fetchId;
     if(loud){note();$('reload').disabled=true;if(!rows.length)$('items').replaceChildren(make('p','جارٍ تحميل الإشعارات…','nt-empty'))}
     try{const data=await call('inbox');if(job===fetchId)update(data)}
@@ -3899,78 +3988,122 @@ const staffNotices=(()=>{
     }catch(e){if(mine===generation)note(e.message)}
     finally{if(mine===generation)reading=false}
   }
-  function deviceUI(text,action=''){
-    $('hint').textContent=text;$('opt').hidden=!action;$('opt').textContent=action;
-    $('banner').hidden=!active()||!!device||!installed()||sessionStorage.getItem('nt-later')==='1'||!action;
+  const gate=$('gate'),accept=$('accept');
+  let ready=false,timeoutId,attempt=0;
+  function leave(){
+    if(account)handleLogout('تم تسجيل الخروج. تفعيل الإشعارات مطلوب لاستخدام الخدمات.');
   }
-  function offUI(){deviceUI('يمكنك تلقي التنبيهات حتى بعد إغلاق التطبيق. فعّلها على جهازك الشخصي فقط.','تفعيل الإشعارات')}
+  gate.oncancel=e=>{e.preventDefault();leave()};
+  $('exit').onclick=leave;
+  function promptUser(message,label='',handler=null){
+    if(!active()||ready)return;
+    $('reason').textContent=message;
+    accept.hidden=!label;accept.textContent=label;accept.onclick=handler;
+    if(!gate.open)gate.showModal();
+  }
+  function retry(message){
+    promptUser(message,'إعادة المحاولة',()=>{if(initializing)location.reload();else setup()});
+  }
+  function permission(){return window.Notification?.permission}
+  function valid(){return permission()==='granted'&&sdk?.User.PushSubscription.optedIn&&sdk.User.PushSubscription.id}
+  function check(){
+    if(!active()||document.hidden)return;
+    if(ready&&valid()!==device)leave();
+    else if(!ready&&!syncing&&!initializing)setup();
+  }
   async function bind(){
-    if(!active()||!sdk||syncing||!installed())return;
-    const sub=sdk.User.PushSubscription;
-    if(!sub.optedIn||!sub.id){device='';offUI();return}
-    if(device===sub.id)return;
-    if(!consented&&localStorage.getItem('staffPushOwner')!==String(account.number)){offUI();return}
-    const mine=generation,id=sub.id;
-    syncing=true;
-    deviceUI('جارٍ ربط الجهاز بحسابك…');
-    try{
-      await call('device',{device:id,active:true,previous:localStorage.getItem('staffPushDevice')||''});
-      device=id;localStorage.setItem('staffPushDevice',id);localStorage.setItem('staffPushOwner',String(account.number));
-      deviceUI('الإشعارات مفعّلة لهذا الحساب على هذا الجهاز. رمز الجهاز '+id.slice(-6),'إيقاف الإشعارات');
-    }catch(e){if(mine===generation)deviceUI(e.message,'إعادة المحاولة')}
-    finally{if(mine===generation)syncing=false}
-  }
-  function setup(){
-    if(!installed()){
-      deviceUI('افتح التطبيق من أيقونته بعد إضافته إلى الشاشة الرئيسية. يتطلب آيفون iOS 16.4 أو أحدث. يمكنك قراءة الرسائل هنا دائمًا.');
+    if(!active()||!sdk||syncing||ready)return;
+    const id=valid(),mine=generation;
+    if(!id||(!consented&&localStorage.getItem('staffPushOwner')!==String(account.number))){
+      promptUser('اسمح بإشعارات الشركة على جهازك الشخصي لمتابعة الدخول. يمكنك قراءة تفاصيل الرسائل بعد تسجيل الدخول فقط.','تفعيل الإشعارات',enable);
       return;
     }
-    if(!('Notification' in window)||!('serviceWorker' in navigator)||!window.isSecureContext){
-      deviceUI('لا يدعم هذا الجهاز إشعارات الويب. صندوق الرسائل متاح داخل التطبيق.');return;
+    syncing=true;
+    promptUser('جارٍ التحقق من اشتراك هذا الجهاز…');
+    try{
+      await call('device',{device:id,active:true,previous:localStorage.getItem('staffPushDevice')||''});
+      if(mine!==generation||!active())return;
+      if(valid()!==id)return leave();
+      localStorage.setItem('staffPushDevice',id);localStorage.setItem('staffPushOwner',String(account.number));
+      device=id;ready=true;
+      $('hint').textContent='مفعّلة · رمز الجهاز '+id.slice(-6);
+      gate.close();
+      revealApp();
+      if(location.hash==='#inbox'){history.replaceState(null,'',location.pathname+location.search);open()}
+      else refresh();
+      timer=setInterval(()=>{check();if(ready&&active()&&!document.hidden)refresh()},90000);
+    }catch(e){if(mine===generation)retry(e.message)}
+    finally{if(mine===generation)syncing=false}
+  }
+  async function enable(){
+    if(!active()||syncing||!sdk)return;
+    const mine=generation;
+    syncing=true;promptUser('اختر «سماح» في طلب الإشعارات على جهازك.');
+    try{
+      if(permission()!=='granted'){
+        const choice=await Notification.requestPermission();
+        if(mine!==generation||!active())return;
+        if(choice!=='granted')return leave();
+      }
+      if(!valid())await sdk.User.PushSubscription.optIn();
+      for(let n=0;mine===generation&&!valid()&&n<40;n++)await new Promise(r=>setTimeout(r,200));
+      if(mine!==generation||!active())return;
+      if(permission()!=='granted')return leave();
+      if(!valid())return retry('لم يكتمل الاشتراك. تحقق من الاتصال وأعد المحاولة.');
+      consented=true;
+    }catch{
+      if(mine===generation){if(permission()==='denied')leave();else retry('تعذر تشغيل الإشعارات. تحقق من إعدادات الجهاز والاتصال.')}
+      return;
+    }finally{if(mine===generation)syncing=false}
+    await bind();
+  }
+  function setup(){
+    if(!active()||ready||syncing)return;
+    if(!installed()&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){
+      promptUser('أضف الموقع إلى الشاشة الرئيسية من قائمة المشاركة في Safari، ثم افتحه من أيقونته على iOS 16.4 أو أحدث.');return;
     }
-    if(Notification.permission==='denied'){deviceUI('أعد السماح بالإشعارات في إعدادات الهاتف، ثم افتح التطبيق مجددًا.');return}
+    if(!('Notification' in window)||!('serviceWorker' in navigator)||!window.isSecureContext){
+      promptUser('هذا المتصفح لا يدعم الإشعارات. افتح التطبيق على جهاز يدعمها لتتمكن من الدخول.');return;
+    }
+    if(permission()==='denied'){retry('الإشعارات محظورة. اسمح بها من إعدادات التطبيق أو المتصفح، ثم أعد المحاولة.');return}
     if(sdk){bind();return}
     if(initializing)return;
-    initializing=true;deviceUI('جارٍ التحقق من دعم الإشعارات…');
-    const failed=()=>{initializing=false;deviceUI('تعذّر تشغيل خدمة الهاتف. تحقق من الاتصال ثم أعد فتح التطبيق.')};
+    initializing=true;promptUser('جارٍ التحقق من حالة الإشعارات…');
+    clearTimeout(timeoutId);
+    const run=++attempt;
+    const failed=()=>{if(run===attempt&&initializing)retry('تعذّر الاتصال بخدمة الإشعارات. تحقق من الإنترنت ثم أعد المحاولة.')};
+    timeoutId=setTimeout(failed,18000);
     window.OneSignalDeferred=window.OneSignalDeferred||[];
     window.OneSignalDeferred.push(async os=>{
       try{
         await os.init({appId,serviceWorkerPath:'bot-staff/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/bot-staff/push/'},
           autoResubscribe:false,notifyButton:{enable:false},welcomeNotification:{disable:true},
           promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});
-        sdk=os;initializing=false;
-        os.User.PushSubscription.addEventListener('change',()=>{if(!syncing)bind()});
-        os.Notifications.addEventListener('foregroundWillDisplay',()=>refresh());
-        os.Notifications.addEventListener('click',()=>{if(active())open('inbox');else location.hash='inbox'});
-        await bind();
+        sdk=os;initializing=false;clearTimeout(timeoutId);
+        os.User.PushSubscription.addEventListener('change',check);
+        os.Notifications.addEventListener('permissionChange',check);
+        os.Notifications.addEventListener('foregroundWillDisplay',()=>{if(ready)refresh()});
+        os.Notifications.addEventListener('click',()=>{if(active()&&ready)open('inbox');else location.hash='inbox'});
+        check();
       }catch{failed()}
     });
     const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
     script.defer=true;script.onerror=failed;document.head.append(script);
   }
   $('opt').onclick=async()=>{
-    if(!sdk||!active()||syncing)return;
-    const mine=generation;
-    $('opt').disabled=true;
+    if(!ready||!device||syncing||!confirm('سيؤدي إيقاف الإشعارات إلى تسجيل خروجك. هل تريد المتابعة؟'))return;
+    const mine=generation,old=device;
+    syncing=true;ready=false;box.close();
+    promptUser('جارٍ إيقاف الإشعارات وتسجيل الخروج…');
     try{
-      const sub=sdk.User.PushSubscription;
-      if(device){
-        const old=device;syncing=true;
-        await sub.optOut();
-        device='';offUI();
-        await call('device',{device:old,active:false});
-        localStorage.removeItem('staffPushDevice');localStorage.removeItem('staffPushOwner');consented=false;
-      }else{
-        consented=true;
-        if(!sub.optedIn)await sub.optIn();
-        if(Notification.permission==='denied'){setup();return}
-        if(!sub.id||!sub.optedIn){deviceUI('لم يكتمل التفعيل. اسمح بالإشعارات ثم أعد المحاولة.','إعادة المحاولة');return}
-        await bind();
-      }
-    }catch(e){if(mine===generation)note('تعذّر تأكيد حالة الجهاز. راجع إذن الإشعارات وأعد المحاولة.')}
-    finally{if(mine===generation){syncing=false;$('opt').disabled=false}}
+      await sdk.User.PushSubscription.optOut();
+      if(mine!==generation)return;
+      localStorage.removeItem('staffPushDevice');localStorage.removeItem('staffPushOwner');
+      await call('device',{device:old,active:false});
+    }catch{if(mine===generation)showToast('تعذّر تأكيد إيقاف الإشعارات. تحقق من إعدادات الجهاز.','error')}
+    finally{if(mine===generation)leave()}
   };
+
   function targets(){
     const mode=$('audience').value,person=mode==='person',site=mode==='site';
     $('find-label').hidden=!person;$('dest-label').hidden=!(site||person);
@@ -3997,7 +4130,7 @@ const staffNotices=(()=>{
     finally{if(mine===generation)$('update').disabled=false}
   }
   function open(page='inbox',msg=''){
-    if(!active())return;
+    if(!active()||!ready)return;
     const admin=account.role==='admin';
     view=admin?page:'inbox';
     $('tabs').hidden=!admin;$('manager').hidden=view==='inbox';$('inbox').hidden=view!=='inbox';
@@ -4006,7 +4139,7 @@ const staffNotices=(()=>{
     $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===view));
     badge(rows.filter(x=>!x.read).length);
     if(!box.open)box.showModal();
-    box.scrollTop=0;note(msg);
+    fitBox();box.querySelector('.nt-body').scrollTop=0;note(msg);
     if(view==='inbox'){refresh(true);if(!initializing&&!sdk)setup()}
     else management();
   }
@@ -4040,14 +4173,22 @@ const staffNotices=(()=>{
   $('update').onclick=management;$('all').onclick=()=>mark(rows.filter(x=>!x.read).map(x=>x.id));
   $('filter').onclick=()=>{onlyUnread=!onlyUnread;$('filter').setAttribute('aria-pressed',String(onlyUnread));cards(onlyUnread?rows.filter(x=>!x.read):rows)};
   $('reload').onclick=()=>refresh(true);$('close').onclick=()=>box.close();
-  $('bell').onclick=$('enable').onclick=()=>open();
-  $('later').onclick=()=>{sessionStorage.setItem('nt-later','1');$('banner').hidden=true};
+  function fitBox(){
+    const v=window.visualViewport;
+    if(!v||!box.open||v.scale!==1)return;
+    box.classList.toggle('short-view',v.height<485);
+    box.style.setProperty('--nt-size',v.height+'px');
+    box.style.setProperty('--nt-top',v.offsetTop+'px');
+  }
+  window.visualViewport?.addEventListener('resize',fitBox);
+  window.visualViewport?.addEventListener('scroll',fitBox);
+  $('bell').onclick=()=>open();
   $('manage').onclick=()=>open('compose');
   function stop(){
     generation++;fetchId++;clearInterval(timer);account=null;rows=[];people=[];device='';pendingReads.clear();requestId='';
     consented=syncing=reading=onlyUnread=sending=false;
     if(box.open)box.close();
-    $('banner').hidden=true;$('admin').style.display='none';$('compose').reset();
+    ready=false;if(gate.open)gate.close();$('admin').style.display='none';$('compose').reset();
     $('filter').setAttribute('aria-pressed','false');$('submit').textContent='مراجعة الإشعار';
     $('opt').disabled=false;$('preview').onchange();
     for(const id of ['history','items','dest','devices','hint','alert','sub'])$(id).replaceChildren();
@@ -4057,13 +4198,14 @@ const staffNotices=(()=>{
     stop();account=currentUser;
     if(!account)return;
     $('admin').style.display=account.role==='admin'?'flex':'none';
-    if(location.hash==='#inbox'){history.replaceState(null,'',location.pathname+location.search);open()}
-    else refresh();
+    if(!account.sessionToken)return handleLogout('أعد تسجيل الدخول لتفعيل الإشعارات.');
     setup();
-    timer=setInterval(()=>{if(active()&&!document.hidden)refresh()},90000);
+    if(initializing&&!gate.open)retry('بانتظار خدمة الإشعارات. إذا طال الانتظار، أعد المحاولة.');
   }
+  window.addEventListener('focus',check);
+  window.addEventListener('pageshow',check);
   window.addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&active())open()});
-  document.addEventListener('visibilitychange',()=>{if(active()&&!document.hidden)refresh()});
+  document.addEventListener('visibilitychange',()=>{check();if(ready&&active()&&!document.hidden)refresh()});
   window.addEventListener('online',()=>{if(active())refresh()});
   return {start,stop};
 })();
