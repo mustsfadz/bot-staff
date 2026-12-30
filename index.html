@@ -1262,6 +1262,59 @@ body:has(#salary-analytics-modal[open]){overflow:hidden}
   .fin-lines{grid-template-columns:1fr 1fr}
 }
 
+/* مركز الإشعارات */
+#nt-bell{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--foreground);border:1px solid var(--border);cursor:pointer;flex:none}
+#nt-bell svg{width:20px;height:20px}
+#nt-count{position:absolute;right:-5px;top:-6px;background:#c62c48;color:white;padding:0 5px;min-width:20px;font:700 12px/20px var(--font-main);border-radius:14px;box-shadow:0 0 0 2px var(--card)}
+body:has(#notice-box[open]){overflow:hidden}
+#notice-box{margin:auto;width:min(560px,96vw);max-width:100%;max-height:90vh;max-height:92dvh;border:0;border-radius:20px;background:var(--background);color:var(--foreground);font:600 14px/1.7 var(--font-main);overscroll-behavior:contain;overflow-y:auto;--nt-ink:#075e85}
+.dark #notice-box{--nt-ink:#87d7ff}
+#notice-box::backdrop{background:#091832b5;backdrop-filter:blur(5px)}
+#notice-box [hidden],#nt-count[hidden]{display:none!important}
+#notice-box *{min-width:0;overflow-wrap:anywhere}
+#notice-box button{font:inherit;font-size:13px;color:var(--nt-ink);padding:7px 12px;background:var(--muted);border:1px solid var(--border);border-radius:11px;min-height:42px;cursor:pointer}
+#notice-box button:disabled{opacity:.55;cursor:default}
+#notice-box .nt-primary,#notice-box button[aria-pressed=true]{background:#036795;border-color:#036795;color:white}
+#notice-box :focus-visible,#nt-bell:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.nt-head,.nt-tools,.nt-device,#nt-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nt-head{position:sticky;top:0;background:var(--card);padding:16px 18px;border-bottom:1px solid var(--border);z-index:1}
+.nt-head h2{font-size:19px;font-weight:900}
+#notice-box #nt-close{width:42px;flex:none;font-size:26px;line-height:1}
+.nt-body{padding:16px}
+#nt-tabs{margin-bottom:14px;gap:5px}
+#notice-box #nt-tabs button{flex:1;padding:6px 2px}
+#nt-alert,.nt-device,.nt-item,.nt-empty{border:1px solid var(--border);background:var(--card);border-radius:15px;padding:14px;margin-bottom:10px}
+.nt-device,#nt-alert{background:color-mix(in srgb,var(--primary) 8%,var(--card));color:var(--nt-ink)}
+.nt-device{flex-wrap:wrap}
+.nt-device>div{flex:1 1 200px}
+#notice-box p,#notice-box small,.nt-empty{font-size:13px;color:var(--muted-foreground)}
+.nt-tools{margin:12px 0;flex-wrap:wrap}
+.nt-tools #nt-all{margin-inline-start:auto}
+#notice-box .nt-tools button{padding:5px 9px}
+.nt-item summary{list-style:none;cursor:pointer;display:grid;gap:4px}
+.nt-item summary::-webkit-details-marker{display:none}
+.nt-item summary strong:after{content:'＋';float:left;color:var(--nt-ink)}
+.nt-item[open] summary strong:after{content:'−'}
+.nt-item.unread{border-inline-start:4px solid var(--primary)}
+.nt-item.unread strong{color:var(--nt-ink)}
+.nt-item.unread small:before{content:'جديد · ';color:var(--nt-ink)}
+#notice-box .nt-item p{color:var(--foreground);white-space:pre-wrap;border-top:1px solid var(--border);padding-top:10px;margin-top:10px;font-size:14px}
+#nt-compose,#nt-compose label{display:grid;gap:8px}
+#nt-compose{gap:14px}
+#nt-compose input:not([type=checkbox]),#nt-compose select,#nt-compose textarea{box-sizing:border-box;width:100%;max-width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--foreground);background:var(--card);border:1px solid var(--border);padding:10px;border-radius:10px;resize:vertical}
+#nt-compose #nt-preview-label{display:block}
+#nt-compose input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#nt-banner{margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:12px}
+#nt-banner[hidden]{display:none}
+#nt-banner span{flex:1 1 170px;font-size:13px}
+#nt-banner button{font:inherit;font-size:13px;background:var(--muted);color:var(--foreground);border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+@media(max-width:900px){.header-actions{gap:6px}.header-container{padding-inline:10px}.header-actions .user-info{display:none}.logo-text h1{font-size:15px}.logo-section{gap:6px}}
+@media(max-width:490px){.header-actions .theme-toggle,.header-actions .logout-btn,#nt-bell{width:36px;height:36px}.logo-icon{width:34px;height:34px;flex-shrink:0}.logo-text h1{font-size:13px}.logo-text p{font-size:11px}.header-container{gap:4px;height:64px}
+#notice-box{width:100%;height:100%;height:100dvh;max-height:100%;border-radius:0}
+.nt-head{padding:calc(12px + env(safe-area-inset-top)) 12px 12px}.nt-body{padding:12px 12px calc(16px + env(safe-area-inset-bottom))}.nt-tools{gap:4px}}
+@media(max-width:350px){.logo-section .logo-icon{display:none}#notice-box .nt-tools button{padding-inline:6px;font-size:12px}}
+@media print{#notice-box,#nt-banner{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1300,6 +1353,7 @@ body:has(#salary-analytics-modal[open]){overflow:hidden}
       </div>
       
       <div class="header-actions">
+        <button id="nt-bell" title="صندوق الإشعارات" aria-label="صندوق الإشعارات"><i data-lucide="bell"></i><span id="nt-count" hidden></span></button>
         <div class="session-timer-badge" id="session-timer-badge" title="الوقت المتبقي للجلسة">
           <i data-lucide="timer"></i><span id="session-countdown">10:00</span>
         </div>
@@ -1330,6 +1384,7 @@ body:has(#salary-analytics-modal[open]){overflow:hidden}
               </div>
     </div>
 
+    <div id="nt-banner" hidden><span>فعّل إشعارات الشركة على جهازك الشخصي لتصلك التنبيهات حتى بعد إغلاق التطبيق.</span><button id="nt-enable">إعداد الإشعارات</button><button id="nt-later">لاحقًا</button></div>
     <!-- تصفية الخدمات -->
     <div class="category-filter-bar">
       <button class="category-tab active" onclick="filterCategory('all', this)"><i data-lucide="layout-grid"></i><span>جميع الخدمات</span></button>
@@ -1482,6 +1537,13 @@ body:has(#salary-analytics-modal[open]){overflow:hidden}
         </button>
       </div>
 
+      <div class="service-wrapper admin-only" id="nt-admin" data-category="admin" style="display:none">
+        <button class="service-card" id="nt-manage"><div class="service-card-content">
+          <div class="service-icon admin"><i data-lucide="send"></i></div>
+          <div class="service-info"><h3 class="service-title">إدارة الإشعارات</h3><p class="service-desc">إرسال تعميم أو رسالة خاصة ومراجعة سجل الإرسال</p></div>
+          <i data-lucide="chevron-left" class="service-chevron"></i>
+        </div></button>
+      </div>
       <!-- 8. إدارة رواتب الموظفين (Admin Only) -->
       <div class="service-wrapper admin-only" id="admin-salary-wrapper" data-category="admin" style="display: none;">
         <button class="service-card" onclick="openAdminSalaryModal()" id="admin-salary-card">
@@ -1857,6 +1919,44 @@ body:has(#salary-analytics-modal[open]){overflow:hidden}
 <!-- ==========================================================================
      منطق البرمجة والعمليات (JavaScript Engine)
      ========================================================================== -->
+<!-- صندوق الإشعارات وإدارة الرسائل -->
+<dialog id="notice-box" dir="rtl" aria-labelledby="nt-title">
+  <div class="nt-head">
+    <div><h2 id="nt-title">صندوق الإشعارات</h2><p id="nt-sub"></p></div>
+    <button type="button" id="nt-close" aria-label="إغلاق" autofocus>×</button>
+  </div>
+  <div class="nt-body">
+    <nav id="nt-tabs" aria-label="أقسام الإشعارات" hidden>
+      <button data-page="inbox">الوارد</button><button data-page="compose">إرسال إشعار</button><button data-page="history">سجل الإرسال</button>
+    </nav>
+    <div id="nt-alert" role="status" hidden></div>
+    <section id="nt-inbox">
+      <div class="nt-device">
+        <div><strong>إشعارات هذا الجهاز</strong><p id="nt-hint"></p></div>
+        <button class="nt-primary" id="nt-opt" hidden>تفعيل الإشعارات</button>
+      </div>
+      <div class="nt-tools"><button id="nt-filter" aria-pressed="false">غير المقروءة</button><button id="nt-all">قراءة الكل</button><button id="nt-reload">تحديث</button></div>
+      <div id="nt-items"></div>
+    </section>
+    <section id="nt-manager" hidden>
+      <div class="nt-tools"><strong id="nt-devices"></strong><button id="nt-update">تحديث</button></div>
+      <form id="nt-compose">
+        <label>المستلمون<select id="nt-audience"><option value="test">اختبار على هذا الجهاز فقط</option><option value="person">موظف محدد</option><option value="site">موقع عمل</option><option value="all">جميع الموظفين</option></select></label>
+        <label id="nt-find-label" hidden>بحث بالاسم أو الرقم<input id="nt-find" autocomplete="off" placeholder="اكتب اسم الموظف أو رقمه"></label>
+        <label id="nt-dest-label" hidden><span id="nt-dest-caption">الموظف</span><select id="nt-dest"></select></label>
+        <label>عنوان الإشعار<input id="nt-subject" required maxlength="70" placeholder="مثال: تعميم إداري"></label>
+        <label>نص الرسالة<textarea id="nt-message" rows="4" required maxlength="600" placeholder="اكتب الرسالة التي ستظهر في صندوق الوارد"></textarea></label>
+        <label id="nt-preview-label" hidden><input type="checkbox" id="nt-preview"> إظهار نص التعميم للجميع على شاشة القفل. لا تضمّن بيانات خاصة.</label>
+        <p id="nt-privacy">يظهر تنبيه عام على الهاتف، ويُقرأ النص بعد تسجيل الدخول.</p>
+        <label id="nt-schedule-label" hidden>موعد الإرسال حسب توقيت جهازك (اختياري)<input type="datetime-local" id="nt-schedule"><small>اتركه فارغًا للإرسال الآن. يمكن الجدولة حتى 29 يومًا للمستلمين والأجهزة المسجّلة الآن.</small></label>
+        <button class="nt-primary" id="nt-submit" type="submit">مراجعة الإشعار</button>
+      </form>
+      <div id="nt-history" hidden></div>
+    </section>
+  </div>
+</dialog>
+
+
 <script>
 const webAppUrl = "https://script.google.com/macros/s/AKfycbxODPm6-e7ulZfsgv0Q1Iz3USKdspN7MDNVi7kBK9bbMX6lgBiEXc00HUcQQCsOVUO6/exec";
 const APP_VERSION = "attendance-v5-performance";
@@ -2061,10 +2161,10 @@ function checkStoredLogin() {
   const storedUser = localStorage.getItem('currentUser'),
         rememberMe = localStorage.getItem('rememberMe'),
         storedVersion = localStorage.getItem('appVersion');
-  if (storedVersion !== APP_VERSION) { localStorage.clear(); return; }
+  if (storedVersion !== APP_VERSION) { ['currentUser','rememberMe','appVersion','sessionExpiresAt','monthsCache','darkMode'].forEach(key=>localStorage.removeItem(key)); return; }
   if (storedUser && rememberMe === 'true') {
     const storedExpiry = Number(localStorage.getItem('sessionExpiresAt') || 0);
-    if (!storedExpiry || Date.now() >= storedExpiry) { localStorage.clear(); return; }
+    if (!storedExpiry || Date.now() >= storedExpiry) { ['currentUser','rememberMe','appVersion','sessionExpiresAt','monthsCache','darkMode'].forEach(key=>localStorage.removeItem(key)); return; }
     currentUser = JSON.parse(storedUser);
     startSessionTimeout(storedExpiry);
     showApp();
@@ -2318,6 +2418,7 @@ async function handleLogin(event) {
     const data = await response.json();
     if (data.success) {
       currentUser = {
+        sessionToken: data.sessionToken,
         number: data.user.number,
         name: data.user.name,
         pass,
@@ -2353,8 +2454,9 @@ function handleLogout(message = 'تم تسجيل الخروج') {
   sessionTimeoutId = null;
   sessionExpiresAt = 0;
   closeSalaryAnalyticsModal();
+  staffNotices.stop();
   currentUser = null;
-  localStorage.clear();
+  ['currentUser','rememberMe','appVersion','sessionExpiresAt','monthsCache','darkMode'].forEach(key=>localStorage.removeItem(key));
   document.getElementById('login-number').value = '';
   document.getElementById('login-pass').value = '';
   document.getElementById('remember-me').checked = false;
@@ -2366,6 +2468,7 @@ function showApp() {
   document.getElementById('login-page').classList.add('hidden');
   document.getElementById('app-container').classList.add('active');
   if (currentUser) {
+    staffNotices.start();
     document.getElementById('header-user-name').textContent = currentUser.name;
     document.getElementById('welcome-user-name').textContent = currentUser.name;
     const isAdmin = currentUser.role === 'admin',
@@ -3711,6 +3814,260 @@ function showToast(msg, type) {
   lucide.createIcons();
   setTimeout(() => t.classList.remove('active'), 3200);
 }
+// التنبيهات تستخدم رمز الجلسة الصادر من الخادم. لا مفاتيح إرسال في المتصفح.
+const staffNotices=(()=>{
+  const $=id=>document.getElementById('nt-'+id), box=document.getElementById('notice-box');
+  const appId='0269e364-dd3a-479e-8b93-a1a8b4d4738d';
+  const installed=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const date=t=>new Date(t).toLocaleString('ar-LY-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
+  const states={accepted:'قبلت OneSignal طلب التنبيه',partial:'قُبل الطلب مع تنبيهات من الخدمة',inbox:'في الصندوق فقط، لا أجهزة مشتركة مطابقة',pending:'جارٍ طلب الإرسال',failed:'حُفظ في الصندوق وتعذّر إرسال تنبيه الهاتف',unknown:'حُفظ في الصندوق وحالة تنبيه الهاتف غير مؤكدة'};
+  const groups={test:'تجربة شخصية',all:'جميع الموظفين',person:'موظف',site:'موقع'};
+  let account=null,rows=[],people=[],timer=0,onlyUnread=false,view='inbox',generation=0,fetchId=0;
+  let consented=false,sdk=null,initializing=false,device='',syncing=false,requestId='',sending=false,reading=false;
+  function note(text=''){$('alert').textContent=text;$('alert').hidden=!text}
+  function make(tag,text,cls){
+    const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;
+  }
+  function active(){return !!account&&account===currentUser&&Date.now()<sessionExpiresAt}
+  async function call(op,args={}){
+    const mine=generation;
+    if(!active()||!account.sessionToken)throw Error('سجّل الخروج ثم ادخل من جديد لتفعيل صندوق الإشعارات.');
+    const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),35000);
+    let result;
+    try{
+      const res=await fetch(webAppUrl,{method:'POST',credentials:'omit',cache:'no-store',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...args,op,token:account.sessionToken}),signal:ctrl.signal});
+      if(!res.ok)throw Error();
+      result=await res.json();
+    }catch{throw Error('تعذر الاتصال. تحقق من الإنترنت وأعد المحاولة.')}
+    finally{clearTimeout(timeout)}
+    if(mine!==generation||!active())throw Error('انتهت الجلسة');
+    if(!result.ok)throw Error(result.expired?'انتهت جلسة الإشعارات. أعد تسجيل الدخول.':result.error||'تعذّر إتمام العملية');
+    return result;
+  }
+  function badge(n){
+    $('count').hidden=!n;$('count').textContent=n>99?'99+':String(n);
+    $('bell').setAttribute('aria-label','صندوق الإشعارات، غير المقروءة '+n);
+    $('sub').textContent=view==='inbox'?'غير المقروءة '+n+' من '+rows.length:'إشعارات الموظفين';
+    if(installed()&&navigator.setAppBadge)Promise.resolve(n?navigator.setAppBadge(n):navigator.clearAppBadge?.()).catch(()=>{});
+  }
+  function cards(list,admin=false){
+    const root=$(admin?'history':'items');
+    const opened=new Set([...root.querySelectorAll('details[open]')].map(d=>d.dataset.key));
+    root.replaceChildren();
+    if(!list.length)root.append(make('p',admin?'لم تُرسل أي رسالة بعد.':onlyUnread?'قرأت جميع الرسائل.':'لا توجد إشعارات حتى الآن.','nt-empty'));
+    for(const m of list){
+      const entry=document.createElement('details'),head=document.createElement('summary');
+      entry.className='nt-item'+(!admin&&!m.read?' unread':'');
+      entry.dataset.key=m.id||String(m.at)+m.title;
+      head.append(make('strong',m.title),make('small',(m.at>Date.now()?'مجدول · ':'')+date(m.at)));
+      if(admin)head.append(make('small',[groups[m.audience],m.target,'المرسل '+m.by,'الأجهزة المستهدفة '+m.count,states[m.state]].filter(Boolean).join(' · ')));
+      entry.append(head,make('p',m.body));
+      if(opened.has(entry.dataset.key))entry.open=true;
+      if(!admin)entry.ontoggle=()=>{if(entry.open&&entry.classList.contains('unread')&&entry.isConnected)mark([m.id])};
+      root.append(entry);
+    }
+  }
+  function update(data,keepOpen=false){
+    rows=data.items;badge(data.unread);
+    $('all').disabled=!data.unread;
+    if(keepOpen){
+      const unread=new Set(rows.filter(r=>!r.read).map(r=>r.id));
+      $('items').querySelectorAll('details').forEach(d=>d.classList.toggle('unread',unread.has(d.dataset.key)));
+    }else cards(onlyUnread?rows.filter(r=>!r.read):rows);
+  }
+  async function refresh(loud=false){
+    if(!active()||reading)return;
+    const job=++fetchId;
+    if(loud){note();$('reload').disabled=true;if(!rows.length)$('items').replaceChildren(make('p','جارٍ تحميل الإشعارات…','nt-empty'))}
+    try{const data=await call('inbox');if(job===fetchId)update(data)}
+    catch(e){if(job===fetchId&&view==='inbox'&&box.open){note(e.message);if(!rows.length)$('items').replaceChildren()}}
+    finally{if(loud)$('reload').disabled=false}
+  }
+  let pendingReads=new Set();
+  async function mark(ids){
+    ids.forEach(id=>pendingReads.add(id));
+    if(reading||!pendingReads.size)return;
+    const mine=generation;
+    reading=true;fetchId++;
+    try{
+      while(pendingReads.size&&mine===generation){
+        const batch=[...pendingReads];pendingReads.clear();
+        const d=await call('read',{ids:batch});
+        update(d,batch.length===1&&!!$('items').querySelector('details[open]'));
+      }
+    }catch(e){if(mine===generation)note(e.message)}
+    finally{if(mine===generation)reading=false}
+  }
+  function deviceUI(text,action=''){
+    $('hint').textContent=text;$('opt').hidden=!action;$('opt').textContent=action;
+    $('banner').hidden=!active()||!!device||!installed()||sessionStorage.getItem('nt-later')==='1'||!action;
+  }
+  function offUI(){deviceUI('يمكنك تلقي التنبيهات حتى بعد إغلاق التطبيق. فعّلها على جهازك الشخصي فقط.','تفعيل الإشعارات')}
+  async function bind(){
+    if(!active()||!sdk||syncing||!installed())return;
+    const sub=sdk.User.PushSubscription;
+    if(!sub.optedIn||!sub.id){device='';offUI();return}
+    if(device===sub.id)return;
+    if(!consented&&localStorage.getItem('staffPushOwner')!==String(account.number)){offUI();return}
+    const mine=generation,id=sub.id;
+    syncing=true;
+    deviceUI('جارٍ ربط الجهاز بحسابك…');
+    try{
+      await call('device',{device:id,active:true,previous:localStorage.getItem('staffPushDevice')||''});
+      device=id;localStorage.setItem('staffPushDevice',id);localStorage.setItem('staffPushOwner',String(account.number));
+      deviceUI('الإشعارات مفعّلة لهذا الحساب على هذا الجهاز. رمز الجهاز '+id.slice(-6),'إيقاف الإشعارات');
+    }catch(e){if(mine===generation)deviceUI(e.message,'إعادة المحاولة')}
+    finally{if(mine===generation)syncing=false}
+  }
+  function setup(){
+    if(!installed()){
+      deviceUI('افتح التطبيق من أيقونته بعد إضافته إلى الشاشة الرئيسية. يتطلب آيفون iOS 16.4 أو أحدث. يمكنك قراءة الرسائل هنا دائمًا.');
+      return;
+    }
+    if(!('Notification' in window)||!('serviceWorker' in navigator)||!window.isSecureContext){
+      deviceUI('لا يدعم هذا الجهاز إشعارات الويب. صندوق الرسائل متاح داخل التطبيق.');return;
+    }
+    if(Notification.permission==='denied'){deviceUI('أعد السماح بالإشعارات في إعدادات الهاتف، ثم افتح التطبيق مجددًا.');return}
+    if(sdk){bind();return}
+    if(initializing)return;
+    initializing=true;deviceUI('جارٍ التحقق من دعم الإشعارات…');
+    const failed=()=>{initializing=false;deviceUI('تعذّر تشغيل خدمة الهاتف. تحقق من الاتصال ثم أعد فتح التطبيق.')};
+    window.OneSignalDeferred=window.OneSignalDeferred||[];
+    window.OneSignalDeferred.push(async os=>{
+      try{
+        await os.init({appId,serviceWorkerPath:'bot-staff/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/bot-staff/push/'},
+          autoResubscribe:false,notifyButton:{enable:false},welcomeNotification:{disable:true},
+          promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});
+        sdk=os;initializing=false;
+        os.User.PushSubscription.addEventListener('change',()=>{if(!syncing)bind()});
+        os.Notifications.addEventListener('foregroundWillDisplay',()=>refresh());
+        os.Notifications.addEventListener('click',()=>{if(active())open('inbox');else location.hash='inbox'});
+        await bind();
+      }catch{failed()}
+    });
+    const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+    script.defer=true;script.onerror=failed;document.head.append(script);
+  }
+  $('opt').onclick=async()=>{
+    if(!sdk||!active()||syncing)return;
+    const mine=generation;
+    $('opt').disabled=true;
+    try{
+      const sub=sdk.User.PushSubscription;
+      if(device){
+        const old=device;syncing=true;
+        await sub.optOut();
+        device='';offUI();
+        await call('device',{device:old,active:false});
+        localStorage.removeItem('staffPushDevice');localStorage.removeItem('staffPushOwner');consented=false;
+      }else{
+        consented=true;
+        if(!sub.optedIn)await sub.optIn();
+        if(Notification.permission==='denied'){setup();return}
+        if(!sub.id||!sub.optedIn){deviceUI('لم يكتمل التفعيل. اسمح بالإشعارات ثم أعد المحاولة.','إعادة المحاولة');return}
+        await bind();
+      }
+    }catch(e){if(mine===generation)note('تعذّر تأكيد حالة الجهاز. راجع إذن الإشعارات وأعد المحاولة.')}
+    finally{if(mine===generation){syncing=false;$('opt').disabled=false}}
+  };
+  function targets(){
+    const mode=$('audience').value,person=mode==='person',site=mode==='site';
+    $('find-label').hidden=!person;$('dest-label').hidden=!(site||person);
+    $('dest-caption').textContent=person?'الموظف':'موقع العمل';
+    $('preview-label').hidden=mode!=='all';$('schedule-label').hidden=mode==='test';
+    $('dest').required=person||site;
+    $('dest').replaceChildren(new Option(person?'اختر موظفًا':'اختر موقعًا',''));
+    if(person){
+      const q=normalizeArabicLocal($('find').value);
+      people.filter(u=>normalizeArabicLocal(u.name+' '+u.number).includes(q)).forEach(u=>$('dest').add(new Option(u.name+' · '+u.number,u.number)));
+    }
+    if(site)[...new Set(people.flatMap(p=>p.sites))].sort().forEach(v=>$('dest').add(new Option(v,v)));
+  }
+  async function management(){
+    const mine=generation;
+    $('devices').textContent='جارٍ التحديث…';$('update').disabled=true;$('submit').disabled=true;
+    try{
+      const d=await call('admin');
+      people=d.people;$('devices').textContent='الأجهزة المسجّلة '+d.devices;
+      const selected=$('dest').value;targets();$('dest').value=selected;
+      cards(d.history,true);
+      $('submit').disabled=sending;
+    }catch(e){if(mine===generation){note(e.message);$('devices').textContent='تعذّر تحميل الإدارة'}}
+    finally{if(mine===generation)$('update').disabled=false}
+  }
+  function open(page='inbox',msg=''){
+    if(!active())return;
+    const admin=account.role==='admin';
+    view=admin?page:'inbox';
+    $('tabs').hidden=!admin;$('manager').hidden=view==='inbox';$('inbox').hidden=view!=='inbox';
+    $('compose').hidden=view!=='compose';$('history').hidden=view!=='history';
+    $('title').textContent=view==='inbox'?'صندوق الإشعارات':'إدارة الإشعارات';
+    $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===view));
+    badge(rows.filter(x=>!x.read).length);
+    if(!box.open)box.showModal();
+    box.scrollTop=0;note(msg);
+    if(view==='inbox'){refresh(true);if(!initializing&&!sdk)setup()}
+    else management();
+  }
+  $('compose').oninput=()=>{requestId=''};
+  $('compose').onsubmit=async e=>{
+    e.preventDefault();if(sending||!active()||account.role!=='admin')return;
+    const audience=$('audience').value,target=$('dest').value||'',title=$('subject').value.trim(),body=$('message').value.trim();
+    const at=audience!=='test'&&$('schedule').value?new Date($('schedule').value).getTime():0;
+    const preview=audience==='all'&&$('preview').checked;
+    const warn=text=>{note(text);box.scrollTop=0};
+    if(!title||!body)return warn('أدخل عنوانًا ونصًا للرسالة.');
+    if(audience==='test'&&!device)return warn('افتح الوارد وفعّل إشعارات هذا الجهاز أولًا من التطبيق المثبّت.');
+    if(at&&(at<Date.now()+10000||at>Date.now()+29*86400000))return warn('اختر موعدًا لاحقًا خلال 29 يومًا.');
+    const recipient=target?$('dest').selectedOptions[0].textContent:groups[audience];
+    if(!confirm([at?'تأكيد الجدولة':'تأكيد الإرسال',recipient,at?date(at):'الآن',title,body,preview?'سيظهر النص على شاشة القفل':'تنبيه عام ومحتوى داخل الصندوق'].join('\n\n')))return;
+    const mine=generation;
+    requestId=requestId||crypto.randomUUID();
+    sending=true;$('submit').disabled=true;$('submit').textContent='جارٍ الحفظ…';
+    try{
+      const d=await call('send',{audience,target,title,body,at,preview,device,id:requestId});
+      requestId='';$('compose').reset();targets();
+      open('history',(at?'تمت الجدولة. ':'حُفظت الرسالة. ')+states[d.state]+' · الأجهزة المستهدفة '+d.count);
+      refresh();
+    }catch(err){if(mine===generation)warn(err.message+' راجع السجل قبل إعادة الإرسال.')}
+    finally{if(mine===generation){sending=false;$('submit').disabled=false;$('submit').textContent='مراجعة الإشعار'}}
+  };
+  $('preview').onchange=()=>{$('privacy').textContent=$('preview').checked?'سيظهر نص التعميم على شاشة القفل.':'يظهر تنبيه عام على الهاتف، ويُقرأ النص بعد تسجيل الدخول.'};
+  $('audience').onchange=()=>{$('preview').checked=false;$('preview').onchange();$('find').value='';targets()};
+  $('find').oninput=targets;
+  $('tabs').onclick=e=>{if(e.target.dataset.page)open(e.target.dataset.page)};
+  $('update').onclick=management;$('all').onclick=()=>mark(rows.filter(x=>!x.read).map(x=>x.id));
+  $('filter').onclick=()=>{onlyUnread=!onlyUnread;$('filter').setAttribute('aria-pressed',String(onlyUnread));cards(onlyUnread?rows.filter(x=>!x.read):rows)};
+  $('reload').onclick=()=>refresh(true);$('close').onclick=()=>box.close();
+  $('bell').onclick=$('enable').onclick=()=>open();
+  $('later').onclick=()=>{sessionStorage.setItem('nt-later','1');$('banner').hidden=true};
+  $('manage').onclick=()=>open('compose');
+  function stop(){
+    generation++;fetchId++;clearInterval(timer);account=null;rows=[];people=[];device='';pendingReads.clear();requestId='';
+    consented=syncing=reading=onlyUnread=sending=false;
+    if(box.open)box.close();
+    $('banner').hidden=true;$('admin').style.display='none';$('compose').reset();
+    $('filter').setAttribute('aria-pressed','false');$('submit').textContent='مراجعة الإشعار';
+    $('opt').disabled=false;$('preview').onchange();
+    for(const id of ['history','items','dest','devices','hint','alert','sub'])$(id).replaceChildren();
+    badge(0);
+  }
+  function start(){
+    stop();account=currentUser;
+    if(!account)return;
+    $('admin').style.display=account.role==='admin'?'flex':'none';
+    if(location.hash==='#inbox'){history.replaceState(null,'',location.pathname+location.search);open()}
+    else refresh();
+    setup();
+    timer=setInterval(()=>{if(active()&&!document.hidden)refresh()},90000);
+  }
+  window.addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&active())open()});
+  document.addEventListener('visibilitychange',()=>{if(active()&&!document.hidden)refresh()});
+  window.addEventListener('online',()=>{if(active())refresh()});
+  return {start,stop};
+})();
+
 </script>
 </body>
 </html>
