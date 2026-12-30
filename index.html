@@ -3381,7 +3381,7 @@ function closeAdminModalOnOverlay(e) {
 }
 
 async function queryAdminSalary() {
-  const q = selectedEmployee?.number || document.getElementById('admin-search-query').value.trim(),
+  const q = selectedEmployee?.ref || selectedEmployee?.number || document.getElementById('admin-search-query').value.trim(),
         m = document.getElementById('admin-month-select').value,
         err = document.getElementById('admin-salary-error'),
         res = document.getElementById('admin-salary-result'),
@@ -3403,7 +3403,7 @@ async function queryAdminSalary() {
     resolvedEmployee = {number: d.employeeNumber, name: d.employeeName};
     renderSalaryResult(d, m, d.employeeName || 'موظف', res);
     const aBtn = document.getElementById('admin-analytics-btn');
-    if (aBtn) aBtn.style.display = 'block';
+    if (aBtn && d.employeeNumber) aBtn.style.display = 'block';
   } catch(e) {
     if (version !== salaryVersion) return;
     err.textContent = 'حدث خطأ في الاتصال أو انتهت المهلة المحددة';
@@ -3515,7 +3515,7 @@ async function changePayrollMonth() {
     const data = await (await fetchWithTimeout(webAppUrl + '?' + params, 30000)).json();
     if (version !== payrollVersion) return;
     if (!data.success || data.month !== month || !Array.isArray(data.employees)) throw Error();
-    payrollRows = data.employees.map(e => ({name:String(e.name), number:String(e.number)}));
+    payrollRows = data.employees.map(e => ({name:String(e.name), number:String(e.number), ref:e.ref}));
     input.placeholder = payrollRows.length ? 'اكتب الاسم أو الرقم أو اختر من القائمة' : 'لا يوجد موظفون في هذا الكشف';
     if (document.activeElement === input) onAdminSearchFocus();
   } catch (error) {
