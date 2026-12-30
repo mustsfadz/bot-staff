@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="favicon-96x96.png">
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0284c7" />
 <title>شركة الدعم للمقاولات - نظام خدمات الموظفين</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,7 +14,6 @@
 <link rel="dns-prefetch" href="https://script.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 /* ==========================================================================
@@ -941,7 +940,7 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
 }
 
 .modal.modal-wide { max-width: 60rem; }
-.modal.modal-analytics { max-width: 66rem; }
+
 
 .modal-header {
   position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--border);
@@ -1076,65 +1075,6 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
 .assign-site-checkbox { display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.75rem; border: 1.5px solid var(--border); border-radius: 0.65rem; background: var(--background); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
 .assign-site-checkbox.checked { background: rgba(14, 165, 233, 0.1); border-color: var(--primary); color: var(--primary); }
 
-/* ==========================================================================
-   لوحة التحليلات المالية الذكية ومؤشرات الرواتب (Smart Salary Analytics)
-   ========================================================================== */
-.analytics-header-bar {
-  display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
-}
-@media(min-width: 640px) { .analytics-header-bar { flex-direction: row; align-items: center; justify-content: space-between; } }
-.analytics-range-selector { display: flex; align-items: center; background: var(--muted); padding: 0.2rem; border-radius: var(--radius-full); border: 1px solid var(--border); gap: 0.2rem; }
-.range-tab-btn {
-  padding: 0.4rem 0.95rem; border-radius: var(--radius-full); border: none; background: transparent; color: var(--muted-foreground); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all var(--transition-fast);
-}
-.range-tab-btn.active { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 2px 8px var(--primary-glow); }
-
-.analytics-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.25rem; }
-@media(min-width: 768px) { .analytics-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-.analytics-kpi-card {
-  padding: 1.15rem; border-radius: 1rem; background: var(--background); border: 1.5px solid var(--border); position: relative; overflow: hidden;
-}
-.analytics-kpi-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 3px; background: var(--primary-gradient); }
-.kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
-.kpi-title { font-size: 0.8rem; font-weight: 700; color: var(--muted-foreground); }
-.kpi-icon-wrap { width: 2rem; height: 2rem; border-radius: 0.6rem; display: flex; align-items: center; justify-content: center; background: rgba(14, 165, 233, 0.1); color: var(--primary); }
-.kpi-icon-wrap.green { background: rgba(16, 185, 129, 0.12); color: #10b981; }
-.kpi-icon-wrap.amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
-.kpi-icon-wrap.purple { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
-.kpi-value { font-size: 1.35rem; font-weight: 900; color: var(--foreground); line-height: 1.2; margin-bottom: 0.25rem; font-family: monospace, var(--font-main); }
-.kpi-subtext { font-size: 0.72rem; color: var(--muted-foreground); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; }
-.kpi-subtext.highlight-green { color: #10b981; }
-.kpi-subtext.highlight-amber { color: #f59e0b; }
-
-.smart-insight-box {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
-  border: 1.5px solid rgba(14, 165, 233, 0.25); border-radius: 1rem; padding: 1.15rem 1.35rem; margin-bottom: 1.5rem;
-}
-.smart-insight-header { display: flex; align-items: center; gap: 0.55rem; font-size: 0.92rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
-.smart-insight-text { font-size: 0.88rem; color: var(--foreground); line-height: 1.7; font-weight: 500; }
-
-.charts-split-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-bottom: 1.5rem; }
-@media(min-width: 900px) { .charts-split-grid { grid-template-columns: 2fr 1fr; } }
-.chart-card { background: var(--background); border: 1.5px solid var(--border); border-radius: 1rem; padding: 1.15rem; display: flex; flex-direction: column; }
-.chart-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
-.chart-card-title { font-size: 0.95rem; font-weight: 800; color: var(--foreground); display: flex; align-items: center; gap: 0.45rem; }
-.chart-type-toggle { display: flex; background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; }
-.chart-toggle-btn { padding: 0.25rem 0.6rem; border: none; background: transparent; color: var(--muted-foreground); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-.chart-toggle-btn.active { background: var(--card); color: var(--foreground); }
-.chart-canvas-wrap { position: relative; width: 100%; min-height: 260px; max-height: 320px; flex: 1; }
-
-.analytics-progress-wrapper { padding: 2rem 1rem; text-align: center; }
-.analytics-progress-bar { width: 100%; max-width: 22rem; height: 0.6rem; border-radius: var(--radius-full); background: var(--muted); margin: 0.85rem auto 0.65rem; overflow: hidden; border: 1px solid var(--border); }
-.analytics-progress-fill { height: 100%; width: 0%; background: var(--primary-gradient); border-radius: var(--radius-full); transition: width 0.3s ease; }
-
-.comparison-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.85rem; background: var(--background); }
-.comparison-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: right; }
-.comparison-table th { padding: 0.75rem 0.85rem; background: var(--muted); font-weight: 700; border-bottom: 2px solid var(--border); white-space: nowrap; }
-.comparison-table td { padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
-.change-pill { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 800; direction: ltr; }
-.change-pill.up { background: rgba(16, 185, 129, 0.14); color: #10b981; }
-.change-pill.down { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
-.change-pill.neutral { background: var(--muted); color: var(--muted-foreground); }
 
 .toast {
   position: fixed; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; display: none; align-items: center; gap: 0.75rem;
@@ -1156,148 +1096,170 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
 @media print {
   body { background: white !important; color: black !important; }
   .header, .footer, .modal-close, .btn-group, .services-grid, .log-toolbar, .print-btn, .category-filter-bar, .welcome-banner, .analytics-range-selector, .chart-type-toggle { display: none !important; }
-  .modal-overlay { position: static; background: none; display: block !important; padding: 0; opacity: 1 !important; visibility: visible !important; }
+  .modal-overlay:not(.active) { display:none!important; }
+  .modal-overlay.active { position: static; background: none; display: block !important; padding: 0; opacity: 1 !important; visibility: visible !important; }
   .modal { box-shadow: none; border: none; max-height: none; max-width: 100%; transform: none !important; }
   .salary-result { display: block !important; margin: 0; }
   .salary-header { background: #0284c7 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-/* تحسينات عرض التحليلات المالية للشاشات الصغيرة والجوال */
-@media (max-width: 640px) {
-  .modal-overlay {
-    padding: 0.4rem;
-    align-items: flex-end;
-  }
-  .modal.modal-analytics {
-    max-height: 94vh;
-    border-radius: 1.25rem 1.25rem 0.5rem 0.5rem;
-    width: 100%;
-    margin: 0;
-  }
-  .modal.modal-analytics .modal-header {
-    padding: 0.85rem 1rem;
-  }
-  .modal.modal-analytics .modal-title {
-    font-size: 1.05rem;
-  }
-  .modal.modal-analytics .modal-body {
-    padding: 0.85rem 0.75rem 1.5rem;
-  }
-  
-  .analytics-header-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-  }
-  .analytics-range-selector {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-  }
-  .range-tab-btn {
-    flex: 1;
-    text-align: center;
-    padding: 0.45rem 0.25rem;
-    font-size: 0.75rem;
-  }
-  .analytics-actions-row {
-    display: flex;
-    gap: 0.5rem;
-    width: 100%;
-  }
-  .analytics-actions-row .btn {
-    flex: 1;
-    padding: 0.45rem 0.5rem;
-    font-size: 0.78rem;
-  }
-  
-  .analytics-kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  .analytics-kpi-card {
-    padding: 0.75rem 0.65rem;
-    border-radius: 0.85rem;
-  }
-  .kpi-title { font-size: 0.72rem; }
-  .kpi-icon-wrap { width: 1.75rem; height: 1.75rem; }
-  .kpi-icon-wrap svg, .kpi-icon-wrap i[data-lucide] { width: 0.95rem; height: 0.95rem; }
-  .kpi-value { font-size: 1.05rem; margin-bottom: 0.15rem; }
-  .kpi-subtext { font-size: 0.65rem; }
-  
-  .smart-insight-box {
-    padding: 0.85rem 1rem;
-    border-radius: 0.85rem;
-    margin-bottom: 1rem;
-  }
-  .smart-insight-header { font-size: 0.82rem; margin-bottom: 0.35rem; }
-  .smart-insight-text { font-size: 0.78rem; line-height: 1.6; }
-  
-  .charts-split-grid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    margin-bottom: 1rem;
-  }
-  .chart-card {
-    padding: 0.85rem;
-    border-radius: 0.85rem;
-  }
-  .chart-card-header { margin-bottom: 0.75rem; }
-  .chart-card-title { font-size: 0.82rem; }
-  .chart-canvas-wrap {
-    min-height: 220px;
-    max-height: 260px;
-  }
-  
-  .comparison-table-wrap { display: none; }
-  .comparison-mobile-cards { display: flex; flex-direction: column; gap: 0.55rem; }
-  
-  .row-unrecorded { opacity: 0.72; background: rgba(148, 163, 184, 0.04); }
-  .card-unrecorded { opacity: 0.82; border-style: dashed; }
-.comparison-month-card {
-    padding: 0.85rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--border);
-    background: var(--background);
-  }
-  .comparison-month-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-  }
-  .comparison-month-name {
-    font-weight: 800;
-    font-size: 0.92rem;
-    color: var(--foreground);
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .comparison-month-net {
-    font-size: 1.05rem;
-    font-weight: 900;
-    color: var(--primary);
-  }
-  .comparison-month-breakdown {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.35rem;
-    font-size: 0.72rem;
-    background: var(--card);
-    padding: 0.5rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border);
-  }
-  .comparison-subitem { text-align: center; }
-  .comparison-sublabel { color: var(--muted-foreground); font-size: 0.68rem; margin-bottom: 0.1rem; }
-  .comparison-subval { font-weight: 700; }
+/* تحليل الراتب */
+body:has(#salary-analytics-modal[open]){overflow:hidden}
+#salary-analytics-modal{
+  --ink:#075e85;--net:#037c80;--gross:#7267c9;--sub:#51627a;--warn:#914706;
+  margin:auto;border:0;border-radius:22px;width:min(1090px,96vw);max-width:100%;max-height:93vh;max-height:93dvh;
+  background:var(--background);color:var(--foreground);font:600 14px/1.65 var(--font-main);
+  font-variant-numeric:tabular-nums;overscroll-behavior:contain;box-shadow:var(--shadow-lg);overflow:auto
 }
-@media (min-width: 640px) {
-  .comparison-mobile-cards { display: none; }
+.dark #salary-analytics-modal{--ink:#8cd8ff;--net:#53dfcc;--gross:#bbb0ff;--sub:#b2c3da;--warn:#ffc77f}
+#salary-analytics-modal::backdrop{background:#06172bb0;backdrop-filter:blur(5px)}
+#salary-analytics-modal *{min-width:0;overflow-wrap:anywhere}
+#salary-analytics-modal [hidden]{display:none!important}
+#salary-analytics-modal button{font:inherit;cursor:pointer;color:inherit;border:0;background:transparent;border-radius:10px;min-height:42px;padding:5px 12px}
+#salary-analytics-modal button:disabled{opacity:.45;cursor:default}
+#salary-analytics-modal button:focus-visible,.fin-ledger summary:focus-visible{outline:3px solid var(--primary);outline-offset:1px}
+.fin-head,.fin-top,.fin-row,.fin-focus,.fin-key,.fin-pair{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fin-head{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px}
+.fin-head h2{font-size:20px;font-weight:900}
+.fin-head p,.fin-top,.fin-ledger small,.fin-key,.fin-panel small,.fin-month-label,#fin-status{color:var(--sub);font-size:13px}
+.fin-tools,.fin-switch{display:flex;align-items:center;background:var(--muted);border-radius:13px;padding:3px;flex-shrink:0}
+.fin-tools svg{width:19px;height:19px;vertical-align:middle}
+#salary-analytics-modal .fin-tools button,#salary-analytics-modal .fin-focus button{width:42px;padding:0}
+#salary-analytics-modal button[aria-pressed=true],#salary-analytics-modal button:hover:not(:disabled){background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.fin-body{padding:18px 24px 24px}
+#fin-status:not(:empty){text-align:center;padding:42px 8px}
+#fin-status progress{display:block;width:min(100%,320px);margin:14px auto;accent-color:var(--net)}
+#salary-analytics-modal #fin-status button{background:var(--ink);color:var(--card);display:block;margin:16px auto 0}
+#fin-report{display:grid;gap:16px}
+#fin-notice:empty,#fin-summary:empty{display:none}
+#fin-notice,.fin-diff{color:var(--warn);background:rgba(240,155,40,.11);padding:10px 14px;border-radius:10px;font-size:13px}
+.fin-hero{background:radial-gradient(ellipse at 5% 125%,#087c8b,transparent 62%),linear-gradient(115deg,#123961,#112749);border-radius:18px;color:white;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;padding:22px 26px;align-items:center}
+.fin-hero strong{display:block;font-size:clamp(25px,3.5vw,36px);line-height:1.45;font-weight:900}
+.fin-hero small{font-size:13px;color:#c5e4f4}
+.fin-hero .fin-pair{padding:7px 0}
+.fin-hero .fin-pair+.fin-pair{border-top:1px solid #ffffff30}
+.fin-hero .fin-pair b{font-size:16px}
+.fin-kpis,#fin-visuals,.fin-lines{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fin-kpis{margin-top:14px}
+.fin-panel,.fin-metric{background:var(--card);padding:17px;border:1px solid var(--border);border-radius:16px}
+.fin-metric span,.fin-metric small{color:var(--sub);font-size:13px}
+.fin-metric strong{display:block;font-size:clamp(17px,2vw,22px);color:var(--ink)}
+#fin-visuals{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.fin-panel h3{font-size:16px;font-weight:850}
+.fin-key{justify-content:flex-start;margin-top:8px;gap:15px}
+.fin-key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--net);margin-inline-end:5px}
+.fin-key span+span:before{background:var(--gross)}
+.fin-key small{margin-inline-start:auto}
+#fin-plot{position:relative;height:224px;touch-action:pan-y;cursor:pointer}
+#fin-plot svg{display:block;width:100%;height:100%;overflow:visible}
+#fin-plot text{fill:var(--sub);font:600 11px var(--font-main)}
+.fin-focus{background:var(--muted);border-radius:12px;padding:5px 0;text-align:center;font-size:13px}
+.fin-focus button{font-size:21px!important}
+.fin-focus b,.fin-focus span{display:block}
+.fin-focus span{color:var(--sub)}
+.fin-stack{display:flex;border-radius:6px;height:13px;overflow:hidden;background:var(--muted);margin:17px 0 10px}
+.fin-mix-line{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.fin-mix-line i{height:10px;width:10px;border-radius:3px;flex-shrink:0}
+.fin-mix-line b{margin-inline-start:auto}
+.fin-mix-line small{text-align:left;min-width:3.5em!important}
+.fin-pair{padding:6px 0;font-size:13px}
+.fin-pair b{direction:ltr}
+.fin-ledger>.fin-row{margin-bottom:12px}
+.fin-ledger summary,.fin-labels{display:grid;align-items:center;grid-template-columns:1.35fr repeat(4,1fr) 1.1fr 18px;gap:8px;padding:14px 10px;font-size:13px;list-style:none}
+.fin-ledger summary{cursor:pointer;border-top:1px solid var(--border)}
+.fin-ledger summary::-webkit-details-marker{display:none}
+.fin-ledger summary:after{content:'＋';color:var(--ink);font-size:18px;text-align:center}
+.fin-ledger details[open] summary:after{content:'−'}
+.fin-ledger summary:hover,.fin-ledger details[open],.fin-labels{background:var(--muted);border-radius:10px}
+.fin-labels{padding-block:9px;color:var(--sub);font-size:12px}
+.fin-net{color:var(--net);font-size:15px;font-weight:850}
+.fin-lines{padding:0 14px 14px;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:0}
+.fin-lines .fin-pair{border-bottom:1px solid var(--border)}
+.fin-lines p,.fin-unavailable{grid-column:1/-1;margin:8px 0}
+.fin-unavailable{color:var(--sub);padding:10px;border-top:1px solid var(--border)}
+.fin-delta{font-size:12px;color:var(--sub)}
+.fin-positive{color:var(--net)}.fin-negative{color:var(--warn)}
+.fin-mobile{display:none}
+@media(max-width:850px){
+  #fin-visuals{grid-template-columns:1fr}
+  .fin-hero{padding:18px}
+  .fin-body,.fin-head{padding:14px}
+}
+@media(max-width:700px){
+  #salary-analytics-modal{width:100%;height:100%;height:100dvh;max-height:100%;border-radius:0}
+  .fin-head{padding:calc(10px + env(safe-area-inset-top)) 12px 10px;gap:6px}
+  .fin-head h2{font-size:17px}
+  .fin-head p{font-size:12px}
+  .fin-body{padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
+  .fin-top{flex-direction:column;gap:8px}
+  #fin-ranges{width:100%}
+  #salary-analytics-modal #fin-ranges button{flex:1;padding:5px 2px;font-size:13px}
+  .fin-hero{grid-template-columns:1fr;padding:15px 17px;gap:6px}
+  .fin-hero .fin-pair b{font-size:14px}
+  .fin-hero strong{font-size:27px}
+  .fin-kpis{grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .fin-metric{padding:10px 12px}
+  .fin-metric:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .fin-metric:first-child small{width:100%}
+  .fin-metric strong{font-size:17px}
+  .fin-panel{padding:12px}
+  #fin-report,#fin-visuals{gap:12px}
+  .fin-panel h3{font-size:15px}
+  .fin-key{gap:10px;font-size:12px}
+  #fin-plot{height:194px}
+  .fin-focus{gap:2px;font-size:12px}
+  .fin-lines{grid-template-columns:1fr;padding:0 10px 10px}
+  .fin-labels,.fin-desktop{display:none}
+  .fin-mobile{display:inline}
+  .fin-ledger summary{grid-template-columns:1fr 1fr 18px;gap:3px 6px;padding:12px 6px}
+  .fin-ledger summary:after{grid-column:3;grid-row:1/3}
+  .fin-delta{grid-column:1/3}
+  .fin-net{text-align:left}
+  .fin-mix-line{font-size:12px}
+}
+@media(max-width:360px){
+  .fin-body{padding-inline:8px}
+  .fin-panel{padding:10px}
+  .fin-metric:first-child small{display:none}
+  #salary-analytics-modal .fin-tools button{width:36px}
+  .fin-switch button{padding-inline:8px!important}
+}
+@media print {
+  body:has(#salary-analytics-modal[open]) > :not(#salary-analytics-modal),.modal-overlay:not(.active){display:none!important}
+  body:has(#salary-analytics-modal[open]){overflow:visible!important;display:block!important}
+  #salary-analytics-modal[open]{position:static!important;display:block;width:100%;height:auto;max-height:none;overflow:visible;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;--card:white;--background:white;--muted:#eef3f8;--foreground:black;--sub:#364559;--ink:#17426a;--net:#027373;--gross:#5742af}
+  #salary-analytics-modal::backdrop{background:none;backdrop-filter:none}
+  .fin-head{position:static}
+  .fin-tools,.fin-switch,.fin-focus button,.fin-ledger summary:after{display:none!important}
+  .fin-body,.fin-panel{padding:6px}
+  #fin-report,#fin-visuals{display:block}
+  .fin-panel,.fin-hero,.fin-kpis{margin-block:8px;break-inside:avoid}
+  .fin-ledger{break-inside:auto}
+  .fin-ledger details{break-inside:avoid}
+  .fin-ledger summary,.fin-labels{display:grid;grid-template-columns:1.35fr repeat(4,1fr) 1.1fr;gap:3px;padding:6px;font-size:11px}
+  .fin-desktop{display:block}.fin-mobile{display:none}.fin-delta{grid-column:auto}
+  .fin-net{font-size:12px;text-align:right}
+}
+
+@media print{
+  #salary-analytics-modal[open]{font-size:11px;line-height:1.4}
+  .fin-head,.fin-hero,.fin-metric,#fin-notice{padding:6px 10px}
+  .fin-head h2,.fin-hero .fin-pair b,.fin-panel h3{font-size:14px}
+  .fin-head p,.fin-top,#fin-notice,.fin-metric span,.fin-metric small,.fin-hero small,.fin-key,.fin-panel small,.fin-pair,.fin-mix-line,.fin-focus,.fin-delta{font-size:10px}
+  .fin-hero{grid-template-columns:1.15fr 1fr}
+  .fin-hero strong{font-size:22px}
+  .fin-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .fin-metric:first-child{grid-column:auto;display:block}
+  .fin-metric strong{font-size:16px}
+  #fin-visuals{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;break-inside:avoid}
+  .fin-pair,.fin-hero .fin-pair,.fin-mix-line{padding:3px 0}
+  .fin-stack{margin:7px 0;height:9px}
+  #fin-plot{height:156px}
+  .fin-focus{justify-content:center}
+  .fin-panel,.fin-hero,.fin-kpis{margin-block:5px}
+  .fin-ledger{break-before:page}
+  .fin-ledger .fin-row{margin-bottom:6px}
+  .fin-lines{grid-template-columns:1fr 1fr}
 }
 
 </style>
@@ -1499,7 +1461,7 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
                 <h3 class="service-title" style="margin-bottom:0;">التحليل المالي ومؤشرات الراتب</h3>
                 <span class="service-badge-new"><i data-lucide="sparkles" style="width:.65rem;height:.65rem;margin-left:.2rem;"></i>جديد</span>
               </div>
-              <p class="service-desc">رسوم بيانية، متوسط الرواتب، وأشهر الذروة والضعف والنمو</p>
+              <p class="service-desc">قارن صافي راتبك وتابع الإضافات والخصومات شهرًا بشهر</p>
             </div>
             <i data-lucide="chevron-left" class="service-chevron"></i>
           </div>
@@ -1678,150 +1640,42 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
   </div>
 </div>
 
-<!-- 2. نافذة التحليل المالي ومؤشرات الراتب الذكية (جديد ومثبت 100%) -->
-<div class="modal-overlay" id="salary-analytics-modal" onclick="closeAnalyticsModalOnOverlay(event)">
-  <div class="modal modal-analytics">
-    <div class="modal-header">
-      <div style="display:flex; align-items:center; gap:0.65rem;">
-        <div class="kpi-icon-wrap purple" style="width:2.35rem; height:2.35rem;"><i data-lucide="line-chart"></i></div>
-        <div>
-          <h2 class="modal-title" id="analytics-modal-title">التحليل المالي ومؤشرات الراتب</h2>
-          <p style="font-size:0.78rem; color:var(--muted-foreground);" id="analytics-modal-subtitle">رؤى بيانية ذكية لتطور الدخل والبدلات</p>
-        </div>
-      </div>
-      <button class="modal-close" onclick="closeSalaryAnalyticsModal()"><i data-lucide="x"></i></button>
-    </div>
-    
-    <div class="modal-body">
-      <!-- شريط التحميل والتقدم -->
-      <div class="analytics-progress-wrapper" id="analytics-loading-box">
-        <i data-lucide="loader-2" class="spinner" style="width:2.5rem; height:2.5rem; color:var(--primary); margin:0 auto;"></i>
-        <h4 style="margin-top:0.85rem; font-weight:800; font-size:1.05rem;" id="analytics-loading-text">جاري تجميع وتحليل البيانات المالية...</h4>
-        <div class="analytics-progress-bar">
-          <div class="analytics-progress-fill" id="analytics-progress-fill"></div>
-        </div>
-        <p style="font-size:0.82rem; color:var(--muted-foreground);" id="analytics-loading-count">يرجى الانتظار ثوانٍ معدودة</p>
-      </div>
-
-      <!-- محتوى التحليل الكامل -->
-      <div id="analytics-content-view" style="display:none;">
-        <div class="analytics-header-bar">
-          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-            <span style="font-size:0.85rem; font-weight:700; color:var(--foreground);">نطاق التحليل:</span>
-            <div class="analytics-range-selector">
-              <button class="range-tab-btn active" id="range-all" onclick="changeAnalyticsRange('all')">جميع الأشهر</button>
-              <button class="range-tab-btn" id="range-6m" onclick="changeAnalyticsRange('6m')">آخر 6 أشهر</button>
-              <button class="range-tab-btn" id="range-12m" onclick="changeAnalyticsRange('12m')">آخر 12 شهر</button>
-            </div>
-          </div>
-          <div class="analytics-actions-row" style="display:flex; align-items:center; gap:0.5rem;">
-            <button class="btn btn-secondary" onclick="reloadAnalyticsData()" style="padding:0.4rem 0.8rem; font-size:0.8rem;" title="تحديث البيانات">
-              <i data-lucide="refresh-cw"></i><span>تحديث</span>
-            </button>
-            <button class="btn btn-secondary" onclick="window.print()" style="padding:0.4rem 0.8rem; font-size:0.8rem;" title="طباعة التقرير">
-              <i data-lucide="printer"></i><span>طباعة</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- بطاقات المؤشرات (KPIs) -->
-        <div class="analytics-kpi-grid">
-          <div class="analytics-kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-title">متوسط الراتب الصافي</span>
-              <div class="kpi-icon-wrap"><i data-lucide="calculator"></i></div>
-            </div>
-            <div class="kpi-value" id="kpi-avg-salary">0 د.ل</div>
-            <div class="kpi-subtext" id="kpi-trend-rate"><i data-lucide="trending-up"></i><span>معدل الفترة</span></div>
-          </div>
-
-          <div class="analytics-kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-title">أعلى راتب مستلم (ذروة)</span>
-              <div class="kpi-icon-wrap green"><i data-lucide="arrow-up-right"></i></div>
-            </div>
-            <div class="kpi-value" style="color:#10b981;" id="kpi-max-salary">0 د.ل</div>
-            <div class="kpi-subtext highlight-green" id="kpi-max-month"><i data-lucide="calendar"></i><span>-</span></div>
-          </div>
-
-          <div class="analytics-kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-title">أدنى راتب مستلم (ضعف)</span>
-              <div class="kpi-icon-wrap amber"><i data-lucide="arrow-down-right"></i></div>
-            </div>
-            <div class="kpi-value" style="color:#f59e0b;" id="kpi-min-salary">0 د.ل</div>
-            <div class="kpi-subtext highlight-amber" id="kpi-min-month"><i data-lucide="calendar"></i><span>-</span></div>
-          </div>
-
-          <div class="analytics-kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-title">إجمالي المقبوضات الصافية</span>
-              <div class="kpi-icon-wrap purple"><i data-lucide="wallet"></i></div>
-            </div>
-            <div class="kpi-value" style="color:#8b5cf6;" id="kpi-total-salary">0 د.ل</div>
-            <div class="kpi-subtext" id="kpi-total-months"><i data-lucide="layers"></i><span>خلال الفترة</span></div>
-          </div>
-        </div>
-
-        <!-- التحليل الاستنتاجي الذكي -->
-        <div class="smart-insight-box">
-          <div class="smart-insight-header">
-            <i data-lucide="sparkles"></i><span>التقرير المالي الذكي ومؤشرات الأداء</span>
-          </div>
-          <p class="smart-insight-text" id="smart-insight-narrative">جاري إعداد التقرير المالي...</p>
-        </div>
-
-        <!-- الرسوم البيانية التفاعلية -->
-        <div class="charts-split-grid">
-          <div class="chart-card">
-            <div class="chart-card-header">
-              <h3 class="chart-card-title"><i data-lucide="trending-up"></i><span>منحنى تطور الراتب الشهري (صافي مقابل إجمالي)</span></h3>
-              <div class="chart-type-toggle">
-                <button class="chart-toggle-btn active" id="btn-chart-line" onclick="toggleChartType('line')">خطي</button>
-                <button class="chart-toggle-btn" id="btn-chart-bar" onclick="toggleChartType('bar')">شريطي</button>
-              </div>
-            </div>
-            <div class="chart-canvas-wrap">
-              <canvas id="salaryTrendChart"></canvas>
-            </div>
-          </div>
-
-          <div class="chart-card">
-            <div class="chart-card-header">
-              <h3 class="chart-card-title"><i data-lucide="pie-chart"></i><span>توزيع بنود الدخل</span></h3>
-            </div>
-            <div class="chart-canvas-wrap" style="min-height:240px; display:flex; align-items:center; justify-content:center;">
-              <canvas id="incomeDonutChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <!-- جدول المقارنة -->
-        <div style="margin-top:1.25rem;">
-          <h3 style="font-size:0.98rem; font-weight:800; color:var(--foreground); margin-bottom:0.75rem; display:flex; align-items:center; gap:0.45rem;">
-            <i data-lucide="table"></i><span>سجل المقارنة الزمنية للأشهر المحللة</span>
-          </h3>
-          <div class="comparison-table-wrap">
-            <table class="comparison-table">
-              <thead>
-                <tr>
-                  <th>الشهر</th>
-                  <th>الأساسي</th>
-                  <th>الإضافي والبدلات</th>
-                  <th>إجمالي الخصومات</th>
-                  <th>الراتب الصافي</th>
-                  <th>المقارنة بالشهر السابق</th>
-                </tr>
-              </thead>
-              <tbody id="comparison-table-body"></tbody>
-            </table>
-          </div>
-          <div class="comparison-mobile-cards" id="comparison-mobile-cards"></div>
-        </div>
-      </div>
+<!-- تحليل الراتب -->
+<dialog id="salary-analytics-modal" aria-labelledby="fin-title" dir="rtl">
+  <div class="fin-head">
+    <div><h2 id="fin-title">تحليل الراتب</h2><p id="fin-user"></p></div>
+    <div class="fin-tools">
+      <button id="fin-refresh" title="تحديث البيانات" aria-label="تحديث البيانات"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l3 3 M21 3v5h-5 M21 13a9 9 0 0 1-15 6l-3-3 M3 21v-5h5"/></svg></button>
+      <button id="fin-print" title="طباعة التقرير" aria-label="طباعة التقرير" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg></button>
+      <button id="fin-close" title="إغلاق" aria-label="إغلاق" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
     </div>
   </div>
-</div>
+  <div class="fin-body">
+    <div id="fin-status" role="status"></div>
+    <div id="fin-report" hidden>
+      <div class="fin-top"><div id="fin-ranges" class="fin-switch" role="group" aria-label="فترة التقرير">
+        <button data-period="0">كل الأشهر</button><button data-period="6">آخر 6 أشهر</button><button data-period="12">آخر 12 شهرًا</button>
+      </div><span id="fin-period"></span></div>
+      <div id="fin-notice" role="status"></div>
+      <div id="fin-summary"></div>
+      <div id="fin-visuals">
+        <section class="fin-panel">
+          <div class="fin-row"><h3>تغيّر الراتب</h3><div class="fin-switch" id="fin-types" role="group" aria-label="نوع الرسم">
+            <button data-type="line">خطي</button><button data-type="bar">أعمدة</button>
+          </div></div>
+          <div class="fin-key"><span>الصافي</span><span>قبل الخصومات</span><small>د.ل</small></div>
+          <div id="fin-plot" dir="ltr"></div>
+          <div class="fin-focus"><button id="fin-prev" aria-label="الشهر السابق">→</button><div id="fin-point" aria-live="polite"></div><button id="fin-next" aria-label="الشهر التالي">←</button></div>
+        </section>
+        <section class="fin-panel"><h3>توزيع المستحقات</h3><div id="fin-mix"></div></section>
+      </div>
+      <section class="fin-panel fin-ledger">
+        <div class="fin-row"><h3>تفاصيل الأشهر</h3><small>بالدينار الليبي</small></div>
+        <div id="fin-months"></div>
+      </section>
+    </div>
+  </div>
+</dialog>
 
 <!-- 3. نافذة إدارة رواتب الموظفين -->
 <div class="modal-overlay" id="admin-salary-modal" onclick="closeAdminModalOnOverlay(event)">
@@ -2498,6 +2352,7 @@ function handleLogout(message = 'تم تسجيل الخروج') {
   if (sessionTimeoutId) clearTimeout(sessionTimeoutId);
   sessionTimeoutId = null;
   sessionExpiresAt = 0;
+  closeSalaryAnalyticsModal();
   currentUser = null;
   localStorage.clear();
   document.getElementById('login-number').value = '';
@@ -2761,7 +2616,7 @@ async function querySalary() {
 }
 
 function renderSalaryResult(d, m, name, el) {
-  const tot = (parseFloat(safeValue(d.basic)) + parseFloat(safeValue(d.bonus)) + parseFloat(safeValue(d.badal)) + parseFloat(safeValue(d.extra)) + parseFloat(safeValue(d.phoneAllowance))).toFixed(2);
+  const tot = (payrollReport.record(d).gross / 1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3});
   el.innerHTML = `
     <div class="salary-header">
       <div class="salary-header-top">
@@ -2810,547 +2665,284 @@ function renderSalaryResult(d, m, name, el) {
 }
 
 // ==========================================================================
-// محرك التحليل المالي الذكي والرسوم البيانية (Smart Salary Analytics)
-// ==========================================================================
-let salaryHistoryCache = {};
-let currentAnalyticsTarget = null;
-let currentAnalyticsRange = 'all';
-let currentChartType = 'line';
-let chartTrendInstance = null;
-let chartDonutInstance = null;
-let rawMonthlyRecords = [];
-
-function getMonthSortKey(m) {
-  if (!m) return 999999;
-  const match = String(m).match(/(\d{4})[\/-](\d{1,2})/);
-  if (match) return parseInt(match[1]) * 100 + parseInt(match[2]);
-  const numMatch = String(m).match(/(\d{1,2})/);
-  if (numMatch) return parseInt(numMatch[1]);
-  return 999999;
-}
-
-function formatMonthDisplay(m) {
-  if (!m) return '';
-  const match = String(m).match(/(\d{4})[\/-](\d{1,2})/);
-  if (match) return `شهر ${parseInt(match[2])}`;
-  const numMatch = String(m).match(/(\d{1,2})/);
-  if (numMatch) return `شهر ${parseInt(numMatch[1])}`;
-  return String(m).trim();
-}
-
-function openSalaryAnalyticsModal(targetNumber = null, targetName = null) {
-  openModalSafely('salary-analytics-modal', () => {
-    const empNumber = targetNumber || (currentUser ? currentUser.number : 'GUEST');
-    const empName = targetName || (currentUser ? currentUser.name : 'موظف تجريبي');
-    
-    currentAnalyticsTarget = {
-      number: empNumber,
-      name: empName,
-      pass: (currentUser && empNumber === currentUser.number ? currentUser.pass : '')
-    };
-    
-    document.getElementById('analytics-modal-title').textContent = `التحليل المالي: ${empName}`;
-    document.getElementById('analytics-modal-subtitle').textContent = `الرقم الوظيفي: ${empNumber}`;
-    
-    loadSalaryAnalytics(currentAnalyticsTarget);
-    lucide.createIcons();
-  });
-}
-
-function closeSalaryAnalyticsModal() {
-  const m = document.getElementById('salary-analytics-modal');
-  if (m) m.classList.remove('active');
-  destroyCharts();
-}
-
-function closeAnalyticsModalOnOverlay(e) {
-  if (e.target === e.currentTarget) {
-    e.stopPropagation();
-    closeSalaryAnalyticsModal();
+// تحليل الراتب. جميع المبالغ الداخلية بالدرهم (1/1000 دينار).
+const payrollReport = (() => {
+  const el = key => document.getElementById('fin-' + key);
+  const dialog = document.getElementById('salary-analytics-modal');
+  const months = 'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ');
+  const fields = ['basic','bonus','badal','extra','phoneAllowance','absenceDeduct','penaltyDeduct','loanDeduct'];
+  const labels = ['الراتب الأساسي','العمل الإضافي','بدل الهاتف','العلاوة','المكافأة','خصم الغياب','خصم العقوبة','خصم السلفة'];
+  const colors = ['var(--net)','var(--gross)','#d99228','#4088d4','#d6638b'];
+  const fmt = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:3});
+  const amount = n => '<bdi dir="ltr">' + fmt.format(n/1000) + '</bdi>';
+  const sum = (rows,field) => rows.reduce((a,r)=>a+r[field],0);
+  const digits = s => String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
+  function units(value) {
+    if (value == null || String(value).trim()==='') return null;
+    if(typeof value==='number'){if(!Number.isFinite(value)||Math.abs(value)>Number.MAX_SAFE_INTEGER/1000)throw Error('amount');return Math.sign(value)*Math.round(Math.abs(value)*1000+1e-7)}
+    const s = digits(value).trim().replace(/٫/g,'.').replace(/٬/g,',').replace(/−/g,'-');
+    if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s)) throw Error('amount');
+    const v=Number(s.replace(/,/g,''));
+    const n=Math.sign(v)*Math.round(Math.abs(v)*1000+1e-7);
+    if(!Number.isSafeInteger(n)) throw Error('amount');
+    return n;
   }
-}
-
-function destroyCharts() {
-  if (chartTrendInstance) { chartTrendInstance.destroy(); chartTrendInstance = null; }
-  if (chartDonutInstance) { chartDonutInstance.destroy(); chartDonutInstance = null; }
-}
-
-async function loadSalaryAnalytics(target) {
-  const loadingBox = document.getElementById('analytics-loading-box');
-  const contentView = document.getElementById('analytics-content-view');
-  const progressFill = document.getElementById('analytics-progress-fill');
-  const progressCount = document.getElementById('analytics-loading-count');
-  
-  loadingBox.style.display = 'block';
-  contentView.style.display = 'none';
-  progressFill.style.width = '10%';
-  progressCount.textContent = 'جاري الاتصال بقواعد البيانات المالية...';
-  
-  // الوضع التجريبي (معاينة) في حال عدم تسجيل الدخول
-  if (!currentUser) {
-    setTimeout(() => {
-      progressFill.style.width = '100%';
-      loadingBox.style.display = 'none';
-      contentView.style.display = 'block';
-      rawMonthlyRecords = getDemoSalaryRecords();
-      applyAnalyticsRange(currentAnalyticsRange);
-      showToast('عرض بيانات توضيحية - سجل دخولك لعرض راتبك الفعلي', 'info');
-    }, 400);
-    return;
+  function record(data) {
+    const parts=fields.map(k=>units(data[k]));
+    const net=units(data.net);
+    if(net===null && parts[0]===null) throw Error('missing');
+    const row=Object.fromEntries(fields.map((k,i)=>[k,parts[i]??0]));
+    row.add=row.bonus+row.badal+row.extra+row.phoneAllowance;
+    row.gross=row.basic+row.add;
+    row.deduct=row.absenceDeduct+row.penaltyDeduct+row.loanDeduct;
+    row.net=net??(row.gross-row.deduct);
+    row.computed=net===null;
+    row.diff=row.net-(row.gross-row.deduct);
+    return row;
   }
-  
-  try {
-    // جلب قائمة الشهور المعتمدة وتجاوز أي كاش قديم
-    let monthsList = null;
-    try {
-      const response = await fetchWithTimeout(webAppUrl + '?action=months', 15000);
-      monthsList = await response.json();
-      if (Array.isArray(monthsList) && monthsList.length > 0) {
-        setMonthsCache(monthsList);
-      }
-    } catch(err) {
-      monthsList = getMonthsFromCache();
+  function monthKey(value) {
+    const s=digits(value).trim();
+    const a=s.match(/(\d{4})\s*[/.-]\s*(\d{1,2})(?!\d)/);
+    const b=s.match(/(?:^|\D)(\d{1,2})\s*[/.-]\s*(\d{4})/);
+    const year=Number(a?.[1]||b?.[2]||s.match(/\d{4}/)?.[0]);
+    const mo=Number(a?.[2]||b?.[1]||months.findIndex(m=>s.includes(m))+1);
+    return year>=1900 && year<=2200 && mo>=1 && mo<=12 ? year*12+mo-1 : null;
+  }
+  const label = key => months[key%12]+' '+Math.floor(key/12);
+  function calendar(list) {
+    if (!Array.isArray(list)) throw Error('months');
+    const map=new Map();
+    let skipped=0;
+    for(const m of new Set(list)) {
+      const k=monthKey(m);
+      if(k===null){skipped++; continue;}
+      map.set(k,map.has(k)?null:m);
     }
-    
-    if (!Array.isArray(monthsList) || monthsList.length === 0) {
-      throw new Error('لا توجد بيانات أشهر مسجلة بالنظام');
+    if(!map.size) return {rows:[],skipped};
+    const first=Math.min(...map.keys()), last=Math.max(...map.keys());
+    const rows=[];
+    for(let key=first;key<=last;key++){
+      const month=map.get(key);
+      const note=month?'':(map.has(key)?'يوجد أكثر من كشف لهذا الشهر':'لا يوجد كشف لهذا الشهر');
+      rows.push({key,month,note});
     }
-    
-    // ترتيب الأشهر تصاعدياً زمنياً بدقة: شهر 1 دائماً في المقدمة
-    monthsList = [...monthsList].sort((a, b) => getMonthSortKey(a) - getMonthSortKey(b));
-    
-    // التحقق من الذاكرة المؤقتة (فقط إذا كانت متكاملة وتغطي جميع الأشهر)
-    if (salaryHistoryCache[target.number] && salaryHistoryCache[target.number].length >= monthsList.length) {
-      rawMonthlyRecords = salaryHistoryCache[target.number];
-      progressFill.style.width = '100%';
-      loadingBox.style.display = 'none';
-      contentView.style.display = 'block';
-      applyAnalyticsRange(currentAnalyticsRange);
-      return;
+    return {rows,skipped};
+  }
+  function summarize(rows){
+    const valid=rows.filter(r=>Number.isFinite(r.net));
+    if(!valid.length) return null;
+    const total=sum(valid,'net');
+    return {valid,total,avg:Math.sign(total)*Math.round(Math.abs(total)/valid.length),
+      gross:sum(valid,'gross'),deduct:sum(valid,'deduct'),
+      max:valid.reduce((a,b)=>b.net>=a.net?b:a), min:valid.reduce((a,b)=>b.net<=a.net?b:a)};
+  }
+  function delta(row,prev) {
+    if(!prev || !Number.isFinite(prev.net) || prev.key+1!==row.key) return '—';
+    const d=row.net-prev.net;
+    if(d===0) return 'دون تغيّر';
+    const change=prev.net>0 ? ' ('+(Math.abs(d)*100/prev.net).toFixed(1)+'%)' : '';
+    return '<span class="'+(d>0?'fin-positive':'fin-negative')+'">'+(d>0?'↑ ':'↓ ')+amount(Math.abs(d))+change+'</span>';
+  }
+
+  let target=null, token=0, period=0, type='line', history=[], shown=[], index=0, skipped=0;
+  const pair=(name,v)=>'<div class="fin-pair"><span>'+name+'</span><b>'+amount(v)+'</b></div>';
+  function renderSummary(s){
+    const metric=(title,value,caption)=>'<div class="fin-metric"><span>'+title+'</span><strong>'+amount(value)+'</strong><small>'+caption+'</small></div>';
+    const latest=s.valid.at(-1);
+    const above=latest.net-s.avg;
+    const caption=above===0?'يساوي المتوسط':(above>0?'أعلى':'أقل')+' من المتوسط بمقدار '+amount(Math.abs(above));
+    const difference=s.total-(s.gross-s.deduct);
+    const reconcile=difference?pair('فرق صافي الكشوف',difference):'';
+    el('summary').innerHTML='<div class="fin-hero"><div>إجمالي صافي الرواتب<strong>'+amount(s.total)+' <small>د.ل</small></strong><small>الأشهر المحتسبة '+s.valid.length+' من '+shown.length+'</small></div><div>'+
+      pair('قبل الخصومات',s.gross)+pair('مجموع الخصومات',s.deduct)+reconcile+'</div></div>'+
+      '<div class="fin-kpis">'+metric('متوسط الصافي الشهري',s.avg,label(latest.key)+' '+caption)+
+      metric('أعلى صافي',s.max.net,label(s.max.key))+metric('أدنى صافي',s.min.net,label(s.min.key))+'</div>';
+    const totals=fields.map(k=>sum(s.valid,k));
+    const ratios=totals.slice(0,5).map(v=>s.gross>0 && totals.slice(0,5).every(x=>x>=0)?v/s.gross*100:null);
+    el('mix').innerHTML=(ratios[0]===null?'':'<div class="fin-stack">'+ratios.map((p,i)=>'<span style="width:'+p+'%;background:'+colors[i]+'"></span>').join('')+'</div>')+
+      ratios.map((p,i)=>'<div class="fin-mix-line"><i style="background:'+colors[i]+'"></i>'+labels[i]+'<b>'+amount(totals[i])+'</b><small>'+(p===null?'—':p.toFixed(1)+'%')+'</small></div>').join('')+
+      '<h3 style="margin-top:14px">الخصومات</h3>'+totals.slice(5).map((n,i)=>pair(labels[i+5],n)).join('');
+  }
+  function ledger(){
+    function explain(r,prev){
+      if(!prev || prev.note || r.net===prev.net || r.diff || prev.diff) return '';
+      const changes=fields.map((k,i)=>({title:labels[i],d:r[k]-prev[k]}));
+      const main=changes.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];
+      if(!main.d)return '';
+      return '<p>أكبر تغيّر في البنود مقارنةً بالشهر السابق هو '+(main.d>0?'ارتفاع ':'انخفاض ')+main.title+' بمقدار '+amount(Math.abs(main.d))+' د.ل.</p>';
     }
-    
-    const records = [];
-    const total = monthsList.length;
-    let completed = 0;
-    
-    // استعلام تسلسلي آمن لكل شهر مع تجنب تزامن الطلبات
-    for (let i = 0; i < monthsList.length; i++) {
-      const m = monthsList[i];
-      const monthLabel = formatMonthDisplay(m);
-      progressCount.textContent = `جاري استرجاع ${monthLabel} (${completed + 1} من ${total})...`;
-      
-      let res = null;
-      // محاولة 1: بالاسم المطابق كما ورد من الخادم
-      try {
-        let url = '';
-        if (target.number === currentUser.number && currentUser.pass) {
-          url = `${webAppUrl}?action=query&month=${encodeURIComponent(m)}&number=${encodeURIComponent(target.number)}&pass=${encodeURIComponent(currentUser.pass)}`;
-        } else {
-          url = `${webAppUrl}?action=adminQuery&adminNumber=${encodeURIComponent(currentUser.number)}&searchQuery=${encodeURIComponent(target.number)}&month=${encodeURIComponent(m)}`;
+    el('months').innerHTML='<div class="fin-labels"><span>الشهر</span><span>الأساسي</span><span>الإضافات</span><span>الخصومات</span><span>الصافي</span><span>عن السابق</span></div>'+
+      shown.map((r,i)=>{
+        if(r.note) return '<p class="fin-unavailable">'+label(r.key)+' · '+r.note+'</p>';
+        const info=r.diff?'<p class="fin-diff">صافي الكشف يختلف عن المستحقات بعد الخصم بمقدار '+amount(Math.abs(r.diff))+' د.ل. استُخدم صافي الكشف.</p>':r.computed?'<p>حُسب الصافي من البنود لغيابه في الكشف.</p>':'';
+        return '<details><summary><strong>'+label(r.key)+(info?' •':'')+'</strong>'+
+          [r.basic,r.add,r.deduct].map(n=>'<span class="fin-desktop">'+amount(n)+'</span>').join('')+
+          '<span class="fin-net">'+amount(r.net)+' <small class="fin-mobile">د.ل</small></span>'+
+          '<span class="fin-delta"><span class="fin-mobile">التغيّر عن الشهر السابق </span>'+delta(r,shown[i-1])+'</span></summary>'+
+          '<div class="fin-lines">'+fields.map((k,j)=>pair(labels[j],r[k])).join('')+
+          pair('قبل الخصومات',r.gross)+pair('مجموع الخصومات',r.deduct)+pair('الصافي',r.net)+explain(r,shown[i-1])+info+'</div></details>';
+      }).reverse().join('');
+  }
+  function pressed(key,attr,value){
+    el(key).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(value))));
+  }
+  function render(){
+    shown=period?history.slice(-period):history.slice();
+    pressed('ranges','period',period);
+    el('period').textContent=label(shown[0].key)+(shown.length>1?' – '+label(shown.at(-1).key):'')+' · د.ل';
+    const s=summarize(shown);
+    const notes=[];
+    if(skipped) notes.push('تعذر تحديد تاريخ بعض الكشوف فاستُبعدت.');
+    if(!s) notes.push('لا توجد رواتب متاحة في هذه الفترة. راجع حالة كل شهر أدناه.');
+    else {
+      if(s.valid.length!==shown.length) notes.push('استُبعدت الأشهر غير المتاحة من جميع الحسابات.');
+      if(s.valid.some(r=>r.diff||r.computed)) notes.push('افتح الأشهر المعلّمة بنقطة لمراجعة فرق الصافي أو طريقة حسابه.');
+    }
+    el('notice').textContent=notes.join(' ');
+    el('summary').replaceChildren();
+    el('visuals').hidden=!s;
+    el('print').disabled=!s;
+    if(s){
+      renderSummary(s);
+      index=shown.indexOf(s.valid.at(-1));
+      draw();
+    }
+    ledger();
+  }
+
+  function draw(){
+    const plot=el('plot'),w=plot.clientWidth,h=plot.clientHeight;
+    if(!w||!shown.length||el('visuals').hidden) return;
+    pressed('types','type',type);
+    const nums=shown.filter(r=>!r.note).flatMap(r=>[r.net,r.gross]);
+    const min=Math.min(0,...nums),max=Math.max(0,...nums);
+    const scale=(max-min)||1000;
+    const step=Math.pow(10,Math.floor(Math.log10(scale/4)));
+    const tick=Math.max(1,Math.ceil(scale/4/step)*step);
+    const low=Math.floor(min/tick)*tick, high=Math.ceil(max/tick)*tick||(!min?1000:0);
+    const top=17,bottom=h-28,left=54;
+    const dx=(w-left-4)/shown.length;
+    const x=i=>left+(i+.5)*dx, y=v=>bottom-(v-low)*(bottom-top)/(high-low);
+    const axis=new Intl.NumberFormat('en-US',{maximumFractionDigits:3,notation:'compact'});
+    let svg='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">';
+    svg+='<rect x="'+(x(index)-dx*.48)+'" y="7" width="'+dx*.96+'" height="'+(bottom-1)+'" rx="5" fill="var(--net)" opacity=".09"/>';
+    for(let v=low;v<=high;v+=tick) {
+      svg+='<path d="M'+left+' '+y(v)+' H'+w+'" stroke="'+(v?'var(--border)':'var(--sub)')+'" stroke-dasharray="'+(v?'3 4':'none')+'"/><text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+axis.format(v/1000)+'</text>';
+    }
+    const stride=Math.max(1,Math.ceil(45/dx));
+    shown.forEach((r,i)=>{
+      if((shown.length-1-i)%stride===0)svg+='<text x="'+Math.min(w-19,Math.max(left+12,x(i)))+'" y="'+(h-6)+'" text-anchor="middle">'+(r.key%12+1)+'/'+String(Math.floor(r.key/12)).slice(-2)+'</text>';
+    });
+    for(const key of ['gross','net']){
+      const color='var(--'+key+')',bar=Math.min(dx*.36,24);
+      let line='',dots='',start=true;
+      shown.forEach((r,i)=>{
+        if(r.note){start=true;return;}
+        const px=x(i),py=y(r[key]);
+        if(type==='bar'){
+          dots+='<rect rx="2" x="'+(px+(key==='net'?0:-bar))+'" y="'+Math.min(py,y(0))+'" width="'+bar+'" height="'+Math.max(1,Math.abs(y(0)-py))+'"/>';
+        }else{
+          line+=(start?'M':' L')+px+' '+py;start=false;
+          dots+='<circle cx="'+px+'" cy="'+py+'" r="'+(i===index?5:Math.min(dx*.3,3.2))+'" stroke="var(--card)" stroke-width="1"/>';
         }
-        res = await (await fetchWithTimeout(url, 15000)).json();
-      } catch (err) {}
-      
-      // محاولة 2: إذا لم تنجح المحاولة الأولى، إعادة التجربة بعد trim
-      if (!res || res.error) {
-        try {
-          const trimmedM = String(m).trim();
-          let url2 = '';
-          if (target.number === currentUser.number && currentUser.pass) {
-            url2 = `${webAppUrl}?action=query&month=${encodeURIComponent(trimmedM)}&number=${encodeURIComponent(target.number)}&pass=${encodeURIComponent(currentUser.pass)}`;
-          } else {
-            url2 = `${webAppUrl}?action=adminQuery&adminNumber=${encodeURIComponent(currentUser.number)}&searchQuery=${encodeURIComponent(target.number)}&month=${encodeURIComponent(trimmedM)}`;
-          }
-          const retryRes = await (await fetchWithTimeout(url2, 15000)).json();
-          if (retryRes && !retryRes.error) {
-            res = retryRes;
-          }
-        } catch (err) {}
-      }
-      
-      // إذا عاد الخادم ببيانات راتب صالحة
-      if (res && !res.error && (res.net !== undefined || res.basic !== undefined)) {
-        const basic = parseFloat(safeValue(res.basic)) || 0;
-        const bonus = parseFloat(safeValue(res.bonus)) || 0;
-        const badal = parseFloat(safeValue(res.badal)) || 0;
-        const phoneAllowance = parseFloat(safeValue(res.phoneAllowance)) || 0;
-        const extra = parseFloat(safeValue(res.extra)) || 0;
-        const absence = parseFloat(safeValue(res.absenceDeduct)) || 0;
-        const penalty = parseFloat(safeValue(res.penaltyDeduct)) || 0;
-        const loan = parseFloat(safeValue(res.loanDeduct)) || 0;
-        const net = parseFloat(safeValue(res.net)) || (basic + bonus + badal + phoneAllowance + extra - (absence + penalty + loan));
-        const gross = basic + bonus + badal + phoneAllowance + extra;
-        const totalDeduct = absence + penalty + loan;
-        
-        records.push({
-          month: m,
-          basic,
-          bonus,
-          badal,
-          phoneAllowance,
-          extra,
-          absence,
-          penalty,
-          loan,
-          gross,
-          totalDeduct,
-          net,
-          hasData: true
-        });
-      } else {
-        // ضمان عدم إسقاط الشهر أبداً: يتم إدراجه كـ 0 د.ل ليبقى النطاق الزمني متكاملاً من شهر 1 إلى شهر 9
-        records.push({
-          month: m,
-          basic: 0,
-          bonus: 0,
-          badal: 0,
-          phoneAllowance: 0,
-          extra: 0,
-          absence: 0,
-          penalty: 0,
-          loan: 0,
-          gross: 0,
-          totalDeduct: 0,
-          net: 0,
-          hasData: false,
-          note: (res && res.error) ? res.error : 'لا توجد بيانات مسجلة'
-        });
-      }
-      
-      completed++;
-      const pct = Math.min(100, Math.round((completed / total) * 100));
-      progressFill.style.width = pct + '%';
-      
-      // فاصل زمني قصير 90ms لتجنب حظر الخادم
-      if (i < monthsList.length - 1) {
-        await wait(90);
-      }
+      });
+      if(line)svg+='<path d="'+line+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" '+(key==='gross'?'stroke-dasharray="5 4"':'')+'/>';
+      svg+='<g fill="'+color+'">'+dots+'</g>';
     }
-    
-    // فرز نهائي صارم يضمن دائماً تسلسل الأشهر من 1 إلى 9
-    records.sort((a, b) => getMonthSortKey(a.month) - getMonthSortKey(b.month));
-    
-    // إذا كانت جميع الأشهر بدون بيانات إطلاقاً (أصفار)، نعرض بيانات توضيحية ليرى المستخدم الواجهة
-    const hasAnyRealData = records.some(r => r.hasData && r.net > 0);
-    if (!hasAnyRealData) {
-      rawMonthlyRecords = getDemoSalaryRecords();
-      showToast('لا توجد رواتب مسجلة لك، يتم عرض نموذج توضيحي تفاعلي', 'info');
-    } else {
-      rawMonthlyRecords = records;
-      salaryHistoryCache[target.number] = records;
-    }
-    
-    loadingBox.style.display = 'none';
-    contentView.style.display = 'block';
-    applyAnalyticsRange(currentAnalyticsRange);
-  } catch(e) {
-    loadingBox.innerHTML = `
-      <div style="color:var(--destructive); padding:1rem;">
-        <i data-lucide="alert-triangle" style="width:2.2rem; height:2.2rem; margin:0 auto 0.5rem;"></i>
-        <h4>تعذر إتمام التحليل المالي التلقائي</h4>
-        <p style="font-size:0.85rem; margin-top:0.35rem;">${escapeHtml(e.message || 'حدث خطأ في جلب السجلات')}</p>
-        <button class="btn btn-secondary" onclick="reloadAnalyticsData()" style="margin-top:1rem; max-width:160px; margin-inline:auto;">
-          <i data-lucide="refresh-cw"></i> إعادة المحاولة
-        </button>
-      </div>
-    `;
-    lucide.createIcons();
+    plot.innerHTML=svg+'</svg>';
+    plot.onclick=e=>{index=Math.max(0,Math.min(shown.length-1,Math.floor((e.clientX-plot.getBoundingClientRect().left-left)/dx)));draw()};
+    const r=shown[index];
+    el('point').innerHTML='<b>'+label(r.key)+'</b><span>'+(r.note||'الصافي '+amount(r.net)+' · قبل الخصم '+amount(r.gross))+'</span>';
+    el('prev').disabled=index===0;
+    el('next').disabled=index===shown.length-1;
   }
-}
 
-function getDemoSalaryRecords() {
-  return [
-    { month: "راتب_شهر 2026/1", basic: 2200, bonus: 250, badal: 80, phoneAllowance: 100, extra: 0, absence: 0, penalty: 0, loan: 150, gross: 2630, totalDeduct: 150, net: 2480, hasData: true },
-    { month: "راتب_شهر 2026/2", basic: 2200, bonus: 300, badal: 80, phoneAllowance: 100, extra: 50, absence: 0, penalty: 0, loan: 150, gross: 2730, totalDeduct: 150, net: 2580, hasData: true },
-    { month: "راتب_شهر 2026/3", basic: 2200, bonus: 400, badal: 80, phoneAllowance: 150, extra: 50, absence: 0, penalty: 0, loan: 150, gross: 2880, totalDeduct: 150, net: 2730, hasData: true },
-    { month: "راتب_شهر 2026/4", basic: 2200, bonus: 200, badal: 80, phoneAllowance: 100, extra: 0, absence: 100, penalty: 0, loan: 150, gross: 2580, totalDeduct: 250, net: 2330, hasData: true },
-    { month: "راتب_شهر 2026/5", basic: 2200, bonus: 500, badal: 80, phoneAllowance: 200, extra: 100, absence: 0, penalty: 0, loan: 150, gross: 3080, totalDeduct: 150, net: 2930, hasData: true },
-    { month: "راتب_شهر 2026/6", basic: 2200, bonus: 350, badal: 80, phoneAllowance: 100, extra: 50, absence: 0, penalty: 0, loan: 150, gross: 2780, totalDeduct: 150, net: 2630, hasData: true },
-    { month: "راتب_شهر 2026/7", basic: 2200, bonus: 200, badal: 80, phoneAllowance: 100, extra: 0, absence: 0, penalty: 0, loan: 150, gross: 2580, totalDeduct: 150, net: 2430, hasData: true },
-    { month: "راتب_شهر 2026/8", basic: 2200, bonus: 450, badal: 80, phoneAllowance: 150, extra: 100, absence: 0, penalty: 0, loan: 150, gross: 2980, totalDeduct: 150, net: 2830, hasData: true },
-    { month: "راتب_شهر 2026/9", basic: 2200, bonus: 300, badal: 80, phoneAllowance: 100, extra: 50, absence: 0, penalty: 0, loan: 150, gross: 2730, totalDeduct: 150, net: 2580, hasData: true }
-  ];
-}
-
-function reloadAnalyticsData() {
-  if (currentAnalyticsTarget && salaryHistoryCache[currentAnalyticsTarget.number]) {
-    delete salaryHistoryCache[currentAnalyticsTarget.number];
+  function clear(){
+    token++;history=[];shown=[];
+    el('report').hidden=true;
+    el('print').disabled=true;
+    for(const key of ['summary','plot','months','notice','point','mix','period','status'])el(key).replaceChildren();
+    el('plot').onclick=null;
   }
-  try { localStorage.removeItem('monthsCache'); } catch(e) {}
-  loadSalaryAnalytics(currentAnalyticsTarget);
-}
-
-function changeAnalyticsRange(range) {
-  currentAnalyticsRange = range;
-  ['all', '6m', '12m'].forEach(r => {
-    const btn = document.getElementById('range-' + r);
-    if (btn) btn.classList.toggle('active', r === range);
-  });
-  applyAnalyticsRange(range);
-}
-
-function applyAnalyticsRange(range) {
-  if (!rawMonthlyRecords || rawMonthlyRecords.length === 0) return;
-  let records = [...rawMonthlyRecords];
-  records.sort((a, b) => getMonthSortKey(a.month) - getMonthSortKey(b.month));
-  if (range === '6m') records = records.slice(-6);
-  else if (range === '12m') records = records.slice(-12);
-  calculateAndRenderAnalytics(records);
-}
-
-function calculateAndRenderAnalytics(records) {
-  if (!records || records.length === 0) return;
-  
-  let totalNet = 0, totalGross = 0, totalDeduct = 0;
-  let totalBasic = 0, totalBonus = 0, totalBadal = 0, totalAllowance = 0, totalExtra = 0;
-  
-  // تصفية السجلات التي تحتوي على دخل فعلي لاحتساب المقاييس بدقة
-  const activeRecords = records.filter(r => r.hasData !== false && r.net > 0);
-  const effectiveRecords = activeRecords.length > 0 ? activeRecords : records;
-  
-  let maxRec = effectiveRecords[0], minRec = effectiveRecords[0];
-  
-  records.forEach(r => {
-    totalNet += r.net;
-    totalGross += r.gross;
-    totalDeduct += r.totalDeduct;
-    totalBasic += r.basic;
-    totalBonus += r.bonus;
-    totalBadal += r.badal;
-    totalAllowance += r.phoneAllowance;
-    totalExtra += r.extra;
-  });
-  
-  effectiveRecords.forEach(r => {
-    if (r.net > maxRec.net) maxRec = r;
-    if (r.net < minRec.net) minRec = r;
-  });
-  
-  const count = records.length;
-  const activeCount = effectiveRecords.length;
-  const avgNet = activeCount > 0 ? (totalNet / activeCount) : 0;
-  
-  document.getElementById('kpi-avg-salary').textContent = `${avgNet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} د.ل`;
-  document.getElementById('kpi-max-salary').textContent = `${maxRec.net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} د.ل`;
-  document.getElementById('kpi-max-month').innerHTML = `<i data-lucide="calendar"></i><span>${formatMonthDisplay(maxRec.month)} (${escapeHtml(maxRec.month)})</span>`;
-  
-  document.getElementById('kpi-min-salary').textContent = `${minRec.net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} د.ل`;
-  document.getElementById('kpi-min-month').innerHTML = `<i data-lucide="calendar"></i><span>${formatMonthDisplay(minRec.month)} (${escapeHtml(minRec.month)})</span>`;
-  
-  document.getElementById('kpi-total-salary').textContent = `${totalNet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} د.ل`;
-  document.getElementById('kpi-total-months').innerHTML = `<i data-lucide="layers"></i><span>خلال ${count} أشهر${activeCount < count ? ` (${activeCount} مسجلة)` : ''}</span>`;
-  
-  const latestRec = effectiveRecords[effectiveRecords.length - 1] || records[records.length - 1];
-  const diffFromAvg = latestRec.net - avgNet;
-  const diffPct = avgNet > 0 ? ((diffFromAvg / avgNet) * 100).toFixed(1) : 0;
-  const trendEl = document.getElementById('kpi-trend-rate');
-  if (diffFromAvg >= 0) {
-    trendEl.className = 'kpi-subtext highlight-green';
-    trendEl.innerHTML = `<i data-lucide="trending-up"></i><span>+${diffPct}% أعلى من المتوسط</span>`;
-  } else {
-    trendEl.className = 'kpi-subtext highlight-amber';
-    trendEl.innerHTML = `<i data-lucide="trending-down"></i><span>${diffPct}% أقل من المتوسط</span>`;
-  }
-  
-  document.getElementById('smart-insight-narrative').innerHTML = generateSmartInsightText(records, count, activeCount, avgNet, maxRec, minRec, totalGross, totalDeduct);
-  
-  renderTrendChart(records);
-  renderDonutChart({ basic: totalBasic, bonus: totalBonus, badal: totalBadal, allowance: totalAllowance, extra: totalExtra });
-  renderComparisonTable(records);
-  lucide.createIcons();
-}
-
-function generateSmartInsightText(records, count, activeCount, avgNet, maxRec, minRec, totalGross, totalDeduct) {
-  let text = `خلال نطاق التحليل المحدد (<strong>${count} أشهر</strong>)، بلغ <strong>متوسط صافي الراتب ${avgNet.toFixed(2)} د.ل</strong>. `;
-  text += `سجلت ذروة الدخل في <strong style="color:#10b981;">${formatMonthDisplay(maxRec.month)} (${escapeHtml(maxRec.month)})</strong> بصافي قدره <strong>${maxRec.net.toFixed(2)} د.ل</strong>`;
-  
-  const maxAdditions = maxRec.bonus + maxRec.phoneAllowance + maxRec.extra;
-  if (maxAdditions > 0) text += ` مدعوماً بإضافي وبدلات بلغت <strong>${maxAdditions.toFixed(2)} د.ل</strong>. `;
-  else text += `. `;
-  
-  if (minRec.net > 0) {
-    text += `في حين كان أدنى صافي مسجل في <strong style="color:#f59e0b;">${formatMonthDisplay(minRec.month)} (${escapeHtml(minRec.month)})</strong> بقيمة <strong>${minRec.net.toFixed(2)} د.ل</strong>. `;
-  }
-  
-  const deductRatio = totalGross > 0 ? ((totalDeduct / totalGross) * 100).toFixed(1) : 0;
-  text += `بلغ إجمالي الخصومات التراكمية <strong>${totalDeduct.toFixed(2)} د.ل</strong> تمثل نسبة <strong>${deductRatio}%</strong> من إجمالي المستحقات.`;
-  
-  return text;
-}
-
-function renderTrendChart(records) {
-  const canvas = document.getElementById('salaryTrendChart');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (chartTrendInstance) chartTrendInstance.destroy();
-  
-  const labels = records.map(r => formatMonthDisplay(r.month));
-  const netData = records.map(r => r.net);
-  const grossData = records.map(r => r.gross);
-  const isDark = document.body.classList.contains('dark');
-  const textColor = isDark ? '#94a3b8' : '#64748b';
-  const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
-  
-  let gradientNet = ctx.createLinearGradient(0, 0, 0, 300);
-  gradientNet.addColorStop(0, 'rgba(14, 165, 233, 0.35)');
-  gradientNet.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
-  
-  chartTrendInstance = new Chart(ctx, {
-    type: currentChartType,
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: 'صافي الراتب (د.ل)',
-          data: netData,
-          borderColor: '#0ea5e9',
-          backgroundColor: currentChartType === 'line' ? gradientNet : '#0ea5e9',
-          borderWidth: 3,
-          fill: true,
-          tension: 0.35,
-          pointBackgroundColor: '#ffffff',
-          pointBorderColor: '#0ea5e9',
-          pointBorderWidth: 2,
-          pointRadius: 5
-        },
-        {
-          label: 'إجمالي المستحقات (د.ل)',
-          data: grossData,
-          borderColor: '#8b5cf6',
-          backgroundColor: currentChartType === 'line' ? 'transparent' : 'rgba(139, 92, 246, 0.35)',
-          borderWidth: 2,
-          borderDash: currentChartType === 'line' ? [5, 5] : [],
-          fill: false,
-          tension: 0.35,
-          pointBackgroundColor: '#8b5cf6',
-          pointRadius: 4
+  async function load(){
+    clear();
+    const job=token,user=currentUser,who=target;
+    if(!who||!user)return;
+    const stale=()=>job!==token||currentUser!==user||!dialog.open;
+    dialog.scrollTop=0;
+    el('status').innerHTML='جارٍ تحميل كشوف الرواتب…<progress></progress><span></span>';
+    el('refresh').disabled=true;
+    try{
+      const list=await (await fetchWithTimeout(webAppUrl+'?action=months',18000)).json();
+      if(stale())return;
+      const result=calendar(list);
+      if(!result.rows.length)throw Error('empty');
+      const tasks=result.rows.filter(r=>!r.note);
+      const progress=el('status').querySelector('progress');
+      progress.max=tasks.length||1;progress.value=0;
+      let pending=0,done=0;
+      async function worker(){
+        while(!stale()&&pending<tasks.length){
+          const row=tasks[pending++];
+          const params=who.admin?{action:'adminQuery',adminNumber:user.number,searchQuery:who.number}:{action:'query',number:user.number,pass:user.pass};
+          try{
+            const response=await fetchWithTimeout(webAppUrl+'?'+new URLSearchParams({...params,month:row.month}),25000);
+            const data=await response.json();
+            if(stale())return;
+            if(data.error) row.note=/لم يتم العثور|لا توجد بيانات/.test(data.error)?'لا يوجد سجل للموظف':'تعذر استرجاع السجل';
+            else if(who.admin && String(data.employeeNumber)!==String(who.number)) row.note='تعذر تأكيد الرقم الوظيفي';
+            else {
+              try{Object.assign(row,record(data))}catch{row.note='بيانات المبلغ غير مكتملة أو غير صالحة'}
+            }
+          }catch{row.note='تعذر الاتصال، أعد التحديث'}
+          if(stale())return;
+          progress.value=++done;
+          progress.nextElementSibling.textContent=done+' من '+tasks.length;
         }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'top', rtl: true, labels: { font: { family: 'Cairo', size: 12, weight: '700' }, color: textColor } },
-        tooltip: { rtl: true, titleFont: { family: 'Cairo', weight: '700' }, bodyFont: { family: 'Cairo' } }
-      },
-      scales: {
-        x: { grid: { color: gridColor }, ticks: { font: { family: 'Cairo', size: 11, weight: '600' }, color: textColor } },
-        y: { grid: { color: gridColor }, ticks: { font: { family: 'Cairo', size: 11 }, color: textColor, callback: v => v + ' د.ل' } }
       }
-    }
-  });
-}
-
-function renderDonutChart(data) {
-  const canvas = document.getElementById('incomeDonutChart');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (chartDonutInstance) chartDonutInstance.destroy();
-  
-  const isDark = document.body.classList.contains('dark');
-  const textColor = isDark ? '#f8fafc' : '#0f172a';
-  
-  chartDonutInstance = new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-      labels: ['الأساسي', 'العمل الإضافي', 'بدل هاتف', 'مكافآت', 'علاوات'],
-      datasets: [{
-        data: [data.basic, data.bonus, data.badal, data.allowance, data.extra],
-        backgroundColor: ['#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'],
-        borderWidth: 2,
-        borderColor: isDark ? '#1e293b' : '#ffffff'
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', rtl: true, labels: { font: { family: 'Cairo', size: 11, weight: '600' }, color: textColor, boxWidth: 12 } }
-      },
-      cutout: '68%'
-    }
-  });
-}
-
-function setChartType(type) {
-  currentChartType = type;
-  document.getElementById('chart-type-line').classList.toggle('active', type === 'line');
-  document.getElementById('chart-type-bar').classList.toggle('active', type === 'bar');
-  applyAnalyticsRange(currentAnalyticsRange);
-}
-
-function renderComparisonTable(records) {
-  const tbody = document.getElementById('comparison-table-body');
-  const mobileCardsWrap = document.getElementById('comparison-mobile-cards');
-  
-  let rows = '';
-  let mobileCards = '';
-  
-  for (let i = 0; i < records.length; i++) {
-    const r = records[i];
-    const prev = (i > 0 && records[i - 1].hasData !== false && records[i - 1].net > 0) ? records[i - 1] : null;
-    const monthDisplayName = formatMonthDisplay(r.month);
-    
-    let changeBadge = '<span class="change-pill neutral">مستقر</span>';
-    if (r.hasData === false || r.net === 0) {
-      changeBadge = '<span class="change-pill neutral" style="opacity:0.75;">0 د.ل (غير مسجل)</span>';
-    } else if (prev) {
-      const diff = r.net - prev.net;
-      const pct = prev.net > 0 ? ((diff / prev.net) * 100).toFixed(1) : 0;
-      if (diff > 0) changeBadge = `<span class="change-pill up"><i data-lucide="trending-up" style="width:.75rem;height:.75rem;"></i>+${pct}% (+${diff.toFixed(0)} د.ل)</span>`;
-      else if (diff < 0) changeBadge = `<span class="change-pill down"><i data-lucide="trending-down" style="width:.75rem;height:.75rem;"></i>${pct}% (${diff.toFixed(0)} د.ل)</span>`;
-    }
-    
-    const additions = r.bonus + r.badal + r.phoneAllowance + r.extra;
-    
-    rows += `
-      <tr class="${r.hasData === false ? 'row-unrecorded' : ''}">
-        <td><strong>${escapeHtml(r.month)}</strong> <span style="font-size:0.75rem; color:var(--muted-foreground);">(${monthDisplayName})</span></td>
-        <td>${r.basic.toFixed(2)} د.ل</td>
-        <td><span style="color:#10b981; font-weight:700;">+${additions.toFixed(2)} د.ل</span></td>
-        <td><span style="color:#ef4444; font-weight:700;">-${r.totalDeduct.toFixed(2)} د.ل</span></td>
-        <td><strong style="color:var(--primary); font-size:.92rem;">${r.net.toFixed(2)} د.ل</strong></td>
-        <td>${changeBadge}</td>
-      </tr>
-    `;
-    
-    mobileCards += `
-      <div class="comparison-month-card ${r.hasData === false ? 'card-unrecorded' : ''}">
-        <div class="comparison-month-header">
-          <div class="comparison-month-name">
-            <i data-lucide="calendar" style="width:1rem;height:1rem;color:var(--primary);"></i>
-            <span>${escapeHtml(r.month)} <small style="color:var(--muted-foreground);">(${monthDisplayName})</small></span>
-          </div>
-          <span class="comparison-month-net">${r.net.toFixed(2)} د.ل</span>
-        </div>
-        <div class="comparison-month-breakdown">
-          <div class="comparison-subitem">
-            <p class="comparison-sublabel">الأساسي</p>
-            <p class="comparison-subval">${r.basic.toFixed(0)}</p>
-          </div>
-          <div class="comparison-subitem">
-            <p class="comparison-sublabel">الإضافي والبدلات</p>
-            <p class="comparison-subval" style="color:#10b981;">+${additions.toFixed(0)}</p>
-          </div>
-          <div class="comparison-subitem">
-            <p class="comparison-sublabel">الخصومات</p>
-            <p class="comparison-subval" style="color:#ef4444;">-${r.totalDeduct.toFixed(0)}</p>
-          </div>
-        </div>
-        <div style="margin-top:0.45rem; display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.75rem; color:var(--muted-foreground);">الحالة / المقارنة:</span>
-          ${changeBadge}
-        </div>
-      </div>
-    `;
+      await Promise.all([worker(),worker(),worker()]);
+      if(stale())return;
+      history=result.rows;skipped=result.skipped;
+      el('status').replaceChildren();
+      el('report').hidden=false;
+      render();
+    }catch(e){
+      if(stale())return;
+      clear();
+      el('status').textContent=e.message==='empty'?'لا تتوفر كشوف مؤرخة للتحليل.':'تعذر تحميل التقرير. تحقق من الاتصال ثم أعد المحاولة.';
+      const retry=document.createElement('button');
+      retry.textContent='إعادة المحاولة';retry.onclick=load;el('status').append(retry);
+    }finally{if(currentUser===user && target===who && dialog.open)el('refresh').disabled=false}
   }
-  
-  if (tbody) tbody.innerHTML = rows;
-  if (mobileCardsWrap) mobileCardsWrap.innerHTML = mobileCards;
-  lucide.createIcons();
-}
-
+  function close(){
+    clear();target=null;el('user').textContent='';
+    if(dialog.open)dialog.close();
+  }
+  function open(number,name){
+    if(!currentUser)return;
+    const admin=number!=null;
+    if(admin && (currentUser.role!=='admin'||!number))return;
+    target={number:admin?number:currentUser.number,admin};
+    el('user').textContent=(admin?name:currentUser.name)+' · '+target.number;
+    period=0;type='line';
+    if(!dialog.open)dialog.showModal();
+    load();
+  }
+  dialog.oncancel=e=>{e.preventDefault();close()};
+  dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}};
+  el('close').onclick=close;
+  el('refresh').onclick=load;
+  el('print').onclick=()=>window.print();
+  el('ranges').onclick=e=>{if(e.target.dataset.period!=null){period=Number(e.target.dataset.period);render()}};
+  el('types').onclick=e=>{if(e.target.dataset.type){type=e.target.dataset.type;draw()}};
+  el('prev').onclick=()=>{if(index>0){index--;draw()}};
+  el('next').onclick=()=>{if(index<shown.length-1){index++;draw()}};
+  if(window.ResizeObserver)new ResizeObserver(draw).observe(el('plot'));
+  else window.addEventListener('resize',draw);
+  return {open,close,record};
+})();
+function openSalaryAnalyticsModal(number,name){payrollReport.open(number,name)}
+function closeSalaryAnalyticsModal(){payrollReport.close()}
 
 // ==================== وظائف المدير ====================
 function openAdminSalaryModal() {
