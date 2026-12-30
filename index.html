@@ -1832,15 +1832,15 @@ body:not(.dark) .theme-toggle-login .moon-icon { display: block; }
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label class="form-label" for="admin-search-query">الرقم الوظيفي أو اسم الموظف</label>
-        <div class="autocomplete-wrapper">
-          <input type="text" class="form-input" id="admin-search-query" placeholder="ابدأ بكتابة الاسم أو الرقم..." autocomplete="off" oninput="onAdminSearchInput(event)" onfocus="onAdminSearchFocus()">
-          <div class="autocomplete-list" id="autocomplete-list"></div>
-        </div>
+        <label class="form-label" for="admin-month-select">اختر الشهر</label>
+        <select class="form-select" id="admin-month-select" onchange="changePayrollMonth()"><option value="">جاري التحميل...</option></select>
       </div>
       <div class="form-group">
-        <label class="form-label" for="admin-month-select">اختر الشهر</label>
-        <select class="form-select" id="admin-month-select"><option value="">جاري التحميل...</option></select>
+        <label class="form-label" for="admin-search-query">الرقم الوظيفي أو اسم الموظف</label>
+        <div class="autocomplete-wrapper">
+          <input type="text" class="form-input" id="admin-search-query" disabled placeholder="اختر الشهر أولاً" autocomplete="off" oninput="onAdminSearchInput(event)" onfocus="onAdminSearchFocus()">
+          <div class="autocomplete-list" id="autocomplete-list"></div>
+        </div>
       </div>
       <div class="error-message" id="admin-salary-error" style="display:none;"></div>
       <div class="btn-group">
@@ -2040,7 +2040,7 @@ const comingSoonData = {
 };
 
 let activeSection = null, months = [], currentUser = null, personalPhones = [], personalPhonesLoaded = false;
-let loginLogData = [], allEmployeesCache = [], employeesLoaded = false, searchDebounceTimer = null, highlightedIndex = -1;
+let loginLogData = [], payrollRows = [], payrollVersion = 0, salaryVersion = 0, selectedEmployee = null, resolvedEmployee = null;
 let currentLocation = null, attendanceLogData = [], sitesCache = [], editingSiteOriginalName = null;
 let assignmentsData = [], availableSites = [], tempAssignments = {}, currentViewingSiteName = '';
 
@@ -3362,11 +3362,14 @@ function openAdminSalaryModal() {
     const aBtn = document.getElementById('admin-analytics-btn');
     if (aBtn) aBtn.style.display = 'none';
     loadMonths('admin-month-select');
-    loadAllEmployees();
+    changePayrollMonth();
     lucide.createIcons();
   });
 }
 function closeAdminSalaryModal() {
+  payrollVersion++;
+  payrollRows = [];
+  invalidateSalary();
   const m = document.getElementById('admin-salary-modal');
   if (m) m.classList.remove('active');
 }
@@ -3378,13 +3381,15 @@ function closeAdminModalOnOverlay(e) {
 }
 
 async function queryAdminSalary() {
-  const q = document.getElementById('admin-search-query').value.trim(),
+  const q = selectedEmployee?.number || document.getElementById('admin-search-query').value.trim(),
         m = document.getElementById('admin-month-select').value,
         err = document.getElementById('admin-salary-error'),
         res = document.getElementById('admin-salary-result'),
         btn = document.getElementById('admin-query-btn');
   err.style.display = 'none';
   res.style.display = 'none';
+  invalidateSalary();
+  const version = salaryVersion;
   if (!q || !m) { err.textContent = 'يرجى ملء جميع الحقول'; err.style.display = 'block'; return; }
   
   btn.disabled = true;
@@ -3393,14 +3398,18 @@ async function queryAdminSalary() {
   
   try {
     const d = await (await fetchWithTimeout(`${webAppUrl}?action=adminQuery&adminNumber=${encodeURIComponent(currentUser.number)}&searchQuery=${encodeURIComponent(q)}&month=${encodeURIComponent(m)}`)).json();
+    if (version !== salaryVersion) return;
     if (d.error) { err.textContent = d.error; err.style.display = 'block'; return; }
+    resolvedEmployee = {number: d.employeeNumber, name: d.employeeName};
     renderSalaryResult(d, m, d.employeeName || 'موظف', res);
     const aBtn = document.getElementById('admin-analytics-btn');
     if (aBtn) aBtn.style.display = 'block';
   } catch(e) {
+    if (version !== salaryVersion) return;
     err.textContent = 'حدث خطأ في الاتصال أو انتهت المهلة المحددة';
     err.style.display = 'block';
   } finally {
+    if (version !== salaryVersion) return;
     btn.disabled = false;
     btn.innerHTML = '<i data-lucide="search"></i><span>بحث</span>';
     lucide.createIcons();
@@ -3408,10 +3417,10 @@ async function queryAdminSalary() {
 }
 
 function openAdminSalaryAnalytics() {
-  const q = document.getElementById('admin-search-query').value.trim();
-  if (!q) { showToast('يرجى اختيار الموظف أولاً', 'error'); return; }
+  const employee = resolvedEmployee;
+  if (!employee?.number) return;
   closeAdminSalaryModal();
-  openSalaryAnalyticsModal(q, q);
+  openSalaryAnalyticsModal(employee.number, employee.name);
 }
 
 // سجل الدخول
@@ -3473,61 +3482,85 @@ function filterLoginLog() {
   renderLoginLog(q ? loginLogData.filter(l => l.number.toLowerCase().includes(q) || l.name.toLowerCase().includes(q)) : loginLogData);
 }
 
-async function loadAllEmployees() {
-  if (employeesLoaded) return;
-  try {
-    const d = await (await fetchWithTimeout(`${webAppUrl}?action=searchEmployees&adminNumber=${encodeURIComponent(currentUser.number)}&query=`)).json();
-    if (d.success) { allEmployeesCache = d.employees; employeesLoaded = true; }
-  } catch(e) {}
+function invalidateSalary() {
+  salaryVersion++;
+  resolvedEmployee = null;
+  for (const id of ['admin-salary-result','admin-salary-error','admin-analytics-btn']) {
+    document.getElementById(id).style.display = 'none';
+  }
+  const btn = document.getElementById('admin-query-btn');
+  if (btn.disabled) {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="search"></i><span>بحث</span>';
+    lucide.createIcons();
+  }
+  document.getElementById('autocomplete-list').classList.remove('active');
 }
 
-function onAdminSearchInput(e) {
-  const q = e.target.value.trim(), l = document.getElementById('autocomplete-list');
-  if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
-  if (!q) { l.classList.remove('active'); return; }
-  searchDebounceTimer = setTimeout(() => performAutocompleteSearch(q), 250);
+async function changePayrollMonth() {
+  const version = ++payrollVersion;
+  const month = document.getElementById('admin-month-select').value;
+  const input = document.getElementById('admin-search-query');
+  const list = document.getElementById('autocomplete-list');
+  invalidateSalary();
+  selectedEmployee = null;
+  payrollRows = [];
+  list.replaceChildren();
+  input.value = '';
+  input.disabled = !month;
+  input.placeholder = month ? 'جارٍ تحميل الأسماء…' : 'اختر الشهر أولاً';
+  if (!month) return;
+  const params = new URLSearchParams({action:'searchEmployees', adminNumber:currentUser.number, month, query:''});
+  try {
+    const data = await (await fetchWithTimeout(webAppUrl + '?' + params, 30000)).json();
+    if (version !== payrollVersion) return;
+    if (!data.success || data.month !== month || !Array.isArray(data.employees)) throw Error();
+    payrollRows = data.employees.map(e => ({name:String(e.name), number:String(e.number)}));
+    input.placeholder = payrollRows.length ? 'اكتب الاسم أو الرقم أو اختر من القائمة' : 'لا يوجد موظفون في هذا الكشف';
+    if (document.activeElement === input) onAdminSearchFocus();
+  } catch (error) {
+    if (version === payrollVersion) input.placeholder = 'تعذر تحميل الأسماء، يمكنك البحث مباشرة';
+  }
+}
+
+function normalizeArabicLocal(value) {
+  return String(value).toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/[ـًٌٍَُِّْ\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();
+}
+
+function onAdminSearchInput() {
+  selectedEmployee = null;
+  invalidateSalary();
+  onAdminSearchFocus();
 }
 
 function onAdminSearchFocus() {
-  loadAllEmployees();
-  const q = document.getElementById('admin-search-query').value.trim();
-  if (q) performAutocompleteSearch(q);
-}
-
-async function performAutocompleteSearch(q) {
-  const l = document.getElementById('autocomplete-list'), nq = normalizeArabicLocal(q.toLowerCase());
-  if (employeesLoaded && allEmployeesCache.length > 0) {
-    renderAutocompleteList(allEmployeesCache.filter(e => normalizeArabicLocal(e.name).toLowerCase().includes(nq) || e.number.includes(nq)).slice(0, 10));
-    return;
+  const input = document.getElementById('admin-search-query');
+  const list = document.getElementById('autocomplete-list');
+  if (!payrollRows.length) return;
+  const q = normalizeArabicLocal(input.value);
+  const rows = payrollRows.filter(e => normalizeArabicLocal(e.name).includes(q) || e.number.includes(q));
+  list.replaceChildren();
+  if (!rows.length) list.textContent = 'لا توجد نتائج';
+  for (const employee of rows) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'autocomplete-item';
+    item.style.cssText = 'width:100%;border:0;color:inherit;font:inherit';
+    const name = document.createElement('span');
+    name.textContent = employee.name;
+    const number = document.createElement('span');
+    number.className = 'log-badge';
+    number.textContent = employee.number;
+    item.append(name, number);
+    item.onclick = () => {
+      invalidateSalary();
+      selectedEmployee = employee;
+      input.value = employee.name;
+    };
+    list.append(item);
   }
-  try {
-    const d = await (await fetchWithTimeout(`${webAppUrl}?action=searchEmployees&adminNumber=${encodeURIComponent(currentUser.number)}&query=${encodeURIComponent(q)}`)).json();
-    if (d.success) renderAutocompleteList(d.employees);
-  } catch(e) { l.classList.remove('active'); }
-}
-
-function normalizeArabicLocal(t) {
-  if (!t) return '';
-  return String(t).replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْ]/g, '');
-}
-
-function renderAutocompleteList(emps) {
-  const l = document.getElementById('autocomplete-list');
-  highlightedIndex = -1;
-  if (emps.length === 0) { l.innerHTML = '<div style="padding:.75rem; text-align:center; font-size:.85rem; color:var(--muted-foreground);">لا توجد نتائج</div>'; l.classList.add('active'); return; }
-  l.innerHTML = emps.map((e, i) => `
-    <div class="autocomplete-item" data-index="${i}" data-name="${escapeHtml(e.name)}" onmousedown="selectEmployee('${escapeHtml(e.name)}')">
-      <span style="display:flex;align-items:center;gap:.5rem;"><i data-lucide="user" style="width:1rem;height:1rem;color:var(--primary);"></i><span>${escapeHtml(e.name)}</span></span>
-      <span class="log-badge">${escapeHtml(e.number)}</span>
-    </div>
-  `).join('');
-  l.classList.add('active');
-  lucide.createIcons();
-}
-
-function selectEmployee(n) {
-  document.getElementById('admin-search-query').value = n;
-  document.getElementById('autocomplete-list').classList.remove('active');
+  list.classList.add('active');
 }
 
 document.addEventListener('click', e => {
