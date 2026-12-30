@@ -4002,18 +4002,21 @@ const staffNotices=(()=>{
     if(!gate.open)gate.showModal();
   }
   function retry(message){
-    promptUser(message,'إعادة المحاولة',()=>{if(initializing)location.reload();else setup()});
+    promptUser(message,'إعادة ربط الجهاز',setup);
   }
   function permission(){return window.Notification?.permission}
   function valid(){return permission()==='granted'&&sdk?.User.PushSubscription.optedIn&&sdk.User.PushSubscription.id}
   function check(){
-    if(!active()||document.hidden)return;
+    if(!active())return;
+    if(pending)return activateStep();
+    if(document.hidden)return;
     if(ready&&valid()!==device)leave();
     else if(!ready&&!syncing&&!initializing)setup();
   }
   async function bind(){
     if(!active()||!sdk||syncing||ready)return;
     const id=valid(),mine=generation;
+    if(!id&&consented&&permission()==='granted')return promptUser('تم منح الإذن. اضغط لاستكمال تسجيل الجهاز.','استكمال التفعيل',enable);
     if(!id||(!consented&&localStorage.getItem('staffPushOwner')!==String(account.number))){
       promptUser('اسمح بإشعارات الشركة على جهازك الشخصي لمتابعة الدخول. يمكنك قراءة تفاصيل الرسائل بعد تسجيل الدخول فقط.','تفعيل الإشعارات',enable);
       return;
@@ -4035,46 +4038,108 @@ const staffNotices=(()=>{
     }catch(e){if(mine===generation)retry(e.message)}
     finally{if(mine===generation)syncing=false}
   }
-  async function enable(){
-    if(!active()||syncing||!sdk)return;
-    const mine=generation;
-    syncing=true;promptUser('اختر «سماح» في طلب الإشعارات على جهازك.');
-    try{
-      if(permission()!=='granted'){
-        const choice=await Notification.requestPermission();
-        if(mine!==generation||!active())return;
-        if(choice!=='granted')return leave();
-      }
-      if(!valid())await sdk.User.PushSubscription.optIn();
-      for(let n=0;mine===generation&&!valid()&&n<40;n++)await new Promise(r=>setTimeout(r,200));
-      if(mine!==generation||!active())return;
-      if(permission()!=='granted')return leave();
-      if(!valid())return retry('لم يكتمل الاشتراك. تحقق من الاتصال وأعد المحاولة.');
-      consented=true;
-    }catch{
-      if(mine===generation){if(permission()==='denied')leave();else retry('تعذر تشغيل الإشعارات. تحقق من إعدادات الجهاز والاتصال.')}
-      return;
-    }finally{if(mine===generation)syncing=false}
-    await bind();
+  let pending=false,poll,started=0,retried=false,busyPush=false,watchPermission,loadFailures=0;
+  function stopWatch(){
+    clearInterval(poll);pending=false;busyPush=false;
+    if(watchPermission)watchPermission.onchange=null;
+    watchPermission=null;
   }
+  function blocked(){
+    const help=/Android/i.test(navigator.userAgent)?'من إعدادات الهاتف، اسمح بإشعارات المتصفح، ثم افتح إعدادات هذا الموقع واختر «الإشعارات» ثم «سماح».':
+      /iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'من إعدادات الجهاز، افتح «الإشعارات» ثم تطبيق الشركة وفعّل السماح بالإشعارات.':
+      'افتح إعدادات الموقع من شريط العنوان أو قائمة التطبيق، وغيّر إذن الإشعارات إلى «سماح».';
+    promptUser('الإشعارات محظورة. '+help,'تحقّق من الإذن',setup);
+  }
+  function trackPermission(){
+    const mine=generation;
+    if(navigator.permissions?.query)navigator.permissions.query({name:'notifications'}).then(status=>{
+      if(mine!==generation||!active())return;
+      watchPermission=status;status.onchange=check;
+    }).catch(()=>{});
+  }
+  function activateStep(){
+    if(!pending||!active()||ready)return;
+    if(permission()==='denied'){leave();return}
+    if(valid()){
+      pending=false;clearInterval(poll);busyPush=false;bind();return;
+    }
+    const elapsed=Date.now()-started;
+    if(permission()!=='granted'){
+      if(elapsed>45000){
+        clearInterval(poll);pending=false;
+        promptUser('لم يصل رد المتصفح. افتح رمز الإشعارات بجوار عنوان الموقع واختر «سماح».','طلب الإذن مجددًا',enable);
+      }
+      return;
+    }
+    if(!navigator.onLine){
+      promptUser('الاتصال بالإنترنت متوقف. سنكمل التفعيل تلقائيًا عند عودته.');
+      return;
+    }
+    if(elapsed>=35000){
+      pending=false;clearInterval(poll);
+      promptUser('الإذن مفعّل، لكن خدمة الإشعارات لم تؤكد تسجيل الجهاز. جرّب شبكة أخرى وتأكد من السماح بخدمات الإشعارات في المتصفح.','استكمال التفعيل',enable);
+      return;
+    }
+    const msg=elapsed>9000?'الإذن مفعّل. ما زلنا ننتظر تأكيد خدمة الإشعارات، ولا حاجة لإعادة تسجيل الدخول.':'جارٍ تسجيل الجهاز في خدمة الإشعارات…';
+    if($('reason').textContent!==msg)promptUser(msg);
+    if(!busyPush&&!retried&&elapsed>9000){retried=true;requestPush(false)}
+  }
+  function requestPush(ask){
+    const mine=generation,round=started;
+    busyPush=true;
+    async function subscribe(){
+      if(ask)await sdk.Notifications.requestPermission();
+      else await sdk.User.PushSubscription.optIn();
+    }
+    subscribe().catch(()=>{}).finally(()=>{
+      if(mine!==generation||round!==started||!pending)return;
+      busyPush=false;
+      if(ask&&permission()==='granted'&&!valid())started=Date.now();
+      activateStep();
+    });
+  }
+  function enable(){
+    if(!active()||syncing||pending||ready||!sdk)return;
+    if(permission()==='denied')return blocked();
+    consented=true;
+    if(valid())return bind();
+    const ask=permission()!=='granted';
+    started=Date.now();pending=true;retried=false;
+    promptUser(ask?'اختر «سماح» في طلب المتصفح. قد يظهر الطلب بجوار عنوان الموقع.':'جارٍ تسجيل الجهاز في خدمة الإشعارات…');
+    clearInterval(poll);poll=setInterval(activateStep,400);
+    requestPush(ask);
+  }
+  window.addEventListener('online',()=>{
+    if(pending){started=Date.now();retried=false;if(!busyPush&&permission()==='granted'&&!valid())requestPush(false)}
+    check();
+  });
+
   function setup(){
-    if(!active()||ready||syncing)return;
+    if(!active()||ready||syncing||pending)return;
     if(!installed()&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){
       promptUser('أضف الموقع إلى الشاشة الرئيسية من قائمة المشاركة في Safari، ثم افتحه من أيقونته على iOS 16.4 أو أحدث.');return;
     }
     if(!('Notification' in window)||!('serviceWorker' in navigator)||!window.isSecureContext){
       promptUser('هذا المتصفح لا يدعم الإشعارات. افتح التطبيق على جهاز يدعمها لتتمكن من الدخول.');return;
     }
-    if(permission()==='denied'){retry('الإشعارات محظورة. اسمح بها من إعدادات التطبيق أو المتصفح، ثم أعد المحاولة.');return}
-    if(sdk){bind();return}
+    if(permission()==='denied')return blocked();
+    if(!navigator.onLine)return promptUser('لا يوجد اتصال بالإنترنت. سنكمل تلقائيًا عند عودة الاتصال.','تحقق من الاتصال',setup);
+    if(sdk?.Notifications.isPushSupported?.()===false)return promptUser('خدمة الإشعارات غير متاحة في هذا المتصفح. افتح التطبيق في نافذة عادية من متصفح محدّث.');
+    if(sdk){
+      if(!valid()&&permission()==='granted'&&!consented&&localStorage.getItem('staffPushOwner')===String(account.number)&&localStorage.getItem('staffPushDevice')){
+        enable();return;
+      }
+      bind();return
+    }
     if(initializing)return;
     initializing=true;promptUser('جارٍ التحقق من حالة الإشعارات…');
     clearTimeout(timeoutId);
     const run=++attempt;
-    const failed=()=>{if(run===attempt&&initializing)retry('تعذّر الاتصال بخدمة الإشعارات. تحقق من الإنترنت ثم أعد المحاولة.')};
-    timeoutId=setTimeout(failed,18000);
+    const failed=()=>{if(run===attempt&&initializing)promptUser('تعذّر بدء خدمة OneSignal. تأكد من السماح بالاتصال بخدمة الإشعارات، ثم أعد فتح التطبيق.','إعادة تحميل التطبيق',()=>location.reload())};
+    timeoutId=setTimeout(failed,30000);
     window.OneSignalDeferred=window.OneSignalDeferred||[];
     window.OneSignalDeferred.push(async os=>{
+      if(run!==attempt||sdk)return;
       try{
         await os.init({appId,serviceWorkerPath:'bot-staff/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/bot-staff/push/'},
           autoResubscribe:false,notifyButton:{enable:false},welcomeNotification:{disable:true},
@@ -4088,7 +4153,19 @@ const staffNotices=(()=>{
       }catch{failed()}
     });
     const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-    script.defer=true;script.onerror=failed;document.head.append(script);
+    script.defer=true;
+    script.onerror=()=>{
+      if(run!==attempt||sdk)return;
+      clearTimeout(timeoutId);initializing=false;script.remove();attempt++;
+      if(!active())return;
+      if(!navigator.onLine)return setup();
+      if(++loadFailures<=2){
+        promptUser('تأخر تحميل خدمة الإشعارات. جارٍ الاتصال مجددًا…');
+        const mine=generation;
+        setTimeout(()=>{if(mine===generation&&!initializing&&!sdk)setup()},loadFailures*1400);
+      }else promptUser('تعذر تحميل OneSignal. تحقق من الشبكة ومن السماح باتصال الموقع بخدمة الإشعارات.','إعادة الاتصال',()=>{loadFailures=0;setup()});
+    };
+    document.head.append(script);
   }
   $('opt').onclick=async()=>{
     if(!ready||!device||syncing||!confirm('سيؤدي إيقاف الإشعارات إلى تسجيل خروجك. هل تريد المتابعة؟'))return;
@@ -4188,7 +4265,7 @@ const staffNotices=(()=>{
     generation++;fetchId++;clearInterval(timer);account=null;rows=[];people=[];device='';pendingReads.clear();requestId='';
     consented=syncing=reading=onlyUnread=sending=false;
     if(box.open)box.close();
-    ready=false;if(gate.open)gate.close();$('admin').style.display='none';$('compose').reset();
+    stopWatch();ready=false;if(gate.open)gate.close();$('admin').style.display='none';$('compose').reset();
     $('filter').setAttribute('aria-pressed','false');$('submit').textContent='مراجعة الإشعار';
     $('opt').disabled=false;$('preview').onchange();
     for(const id of ['history','items','dest','devices','hint','alert','sub'])$(id).replaceChildren();
@@ -4199,8 +4276,9 @@ const staffNotices=(()=>{
     if(!account)return;
     $('admin').style.display=account.role==='admin'?'flex':'none';
     if(!account.sessionToken)return handleLogout('أعد تسجيل الدخول لتفعيل الإشعارات.');
+    trackPermission();
     setup();
-    if(initializing&&!gate.open)retry('بانتظار خدمة الإشعارات. إذا طال الانتظار، أعد المحاولة.');
+    if(initializing&&!gate.open)promptUser('بانتظار خدمة الإشعارات…','إعادة تحميل التطبيق',()=>location.reload());
   }
   window.addEventListener('focus',check);
   window.addEventListener('pageshow',check);
