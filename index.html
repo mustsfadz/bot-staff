@@ -1388,6 +1388,8 @@ html:has(:is(#nt-gate,#notice-box)[open]),body:has(#nt-gate[open]){overflow:hidd
 @media print{#nt-gate,#notice-box[open]{display:none!important}}
 
 </style>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
 <body>
 
@@ -2154,13 +2156,18 @@ const RETRYABLE_READ_ACTIONS = new Set([
 function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
 function fetchWithTimeout(url, timeout = 25000) {
-  const requestUrl = String(url);
+  const requestUrl = String(url), owner=currentUser;
   let action = '';
   try { action = new URL(requestUrl, location.href).searchParams.get('action') || ''; } catch (e) {}
   const retryCount = RETRYABLE_READ_ACTIONS.has(action) ? 1 : 0;
 
+  // كل مستهلك يحصل على نسخة مستقلة من البيانات بعد التحقق من الجلسة.
+  const read=text=>({json:async()=>{
+    if(owner!==currentUser)throw Error('انتهت الجلسة');
+    return JSON.parse(text);
+  }});
   if (pendingRequests.has(requestUrl)) {
-    return pendingRequests.get(requestUrl).then(response => response.clone());
+    return pendingRequests.get(requestUrl).then(read);
   }
 
   const request = (async () => {
@@ -2170,11 +2177,17 @@ function fetchWithTimeout(url, timeout = 25000) {
       const timeoutId = setTimeout(() => controller.abort(), timeout);
       try {
         const response = await fetch(requestUrl, { signal: controller.signal, cache: 'no-store', credentials: 'omit' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response;
+        if (!response.ok) throw Object.assign(new Error('HTTP '+response.status),{status:response.status});
+        const text=await response.text();
+        if(owner!==currentUser)throw new Error('انتهت الجلسة');
+        return text;
       } catch (error) {
         lastError = error;
-        if (attempt < retryCount) await wait(400 * (attempt + 1));
+        if(owner!==currentUser || (error.status && ![408,429,500,502,503,504].includes(error.status)))break;
+        if (attempt < retryCount) {
+          await wait(error.status===429?1200:400);
+          if(owner!==currentUser)break;
+        }
       } finally {
         clearTimeout(timeoutId);
       }
@@ -2184,23 +2197,28 @@ function fetchWithTimeout(url, timeout = 25000) {
   })();
 
   pendingRequests.set(requestUrl, request);
-  request.finally(() => pendingRequests.delete(requestUrl)).catch(() => {});
-  return request.then(response => response.clone());
+  request.finally(() => {if(pendingRequests.get(requestUrl)===request)pendingRequests.delete(requestUrl)}).catch(() => {});
+  return request.then(read);
 }
 
-function getMonthsFromCache() {
-  const cached = localStorage.getItem('monthsCache');
-  if (cached) {
-    try {
-      const { data, timestamp } = JSON.parse(cached);
-      if (Date.now() - timestamp < 300000) return data;
-    } catch(e) {}
-  }
-  return null;
+let monthCache=null,monthTask=null;
+function listMonths(force=false){
+  const owner=currentUser;
+  if(!owner)return Promise.reject(Error('انتهت الجلسة'));
+  if(monthTask?.owner===owner)return monthTask.promise;
+  if(!force&&monthCache?.owner===owner&&Date.now()<monthCache.until)return Promise.resolve(monthCache.list);
+  const task={owner};
+  task.promise=fetchWithTimeout(webAppUrl+'?action=months',18000)
+    .then(r=>r.json()).then(data=>{
+      if(currentUser!==owner||!Array.isArray(data)||!data.every(x=>typeof x==='string'&&x.trim()))throw Error('قائمة أشهر غير صالحة');
+      const list=[...new Set(data)];
+      if(list.length)monthCache={owner,list,until:Date.now()+300000};
+      return list;
+    }).finally(()=>{if(monthTask===task)monthTask=null});
+  monthTask=task;
+  return task.promise;
 }
-function setMonthsCache(months) {
-  localStorage.setItem('monthsCache', JSON.stringify({ data: months, timestamp: Date.now() }));
-}
+
 
 document.addEventListener('DOMContentLoaded', function () {
   lucide.createIcons();
@@ -2255,7 +2273,7 @@ function checkStoredLogin() {
 // ==========================================================================
 // محرك خلفية تسجيل الدخول الحية المتحركة (Living Animated Motion Background)
 // ==========================================================================
-let loginBgAnimId = null;
+let loginBgAnimId = null, resumeLoginMotion=()=>{};
 
 function initLoginMotionBackground() {
   const canvas = document.getElementById('login-bg-canvas');
@@ -2361,7 +2379,7 @@ function initLoginMotionBackground() {
   function animate() {
     const loginPage = document.getElementById('login-page');
     if (!loginPage || loginPage.classList.contains('hidden')) {
-      loginBgAnimId = requestAnimationFrame(animate);
+      loginBgAnimId = null;
       return;
     }
 
@@ -2471,6 +2489,7 @@ function initLoginMotionBackground() {
     loginBgAnimId = requestAnimationFrame(animate);
   }
 
+  resumeLoginMotion=()=>{if(loginBgAnimId===null)loginBgAnimId=requestAnimationFrame(animate)};
   if (loginBgAnimId) cancelAnimationFrame(loginBgAnimId);
   loginBgAnimId = requestAnimationFrame(animate);
 }
@@ -2483,6 +2502,7 @@ async function handleLogin(event) {
         rememberMe = document.getElementById('remember-me').checked;
   const errorEl = document.getElementById('login-error'),
         btn = document.getElementById('login-btn');
+  if(btn.disabled)return;
   errorEl.classList.remove('show');
   if (!number || !pass) {
     errorEl.textContent = 'يرجى إدخال الرقم الوظيفي والرمز السري';
@@ -2495,6 +2515,10 @@ async function handleLogin(event) {
   try {
     const response = await fetchWithTimeout(`${webAppUrl}?action=login&number=${encodeURIComponent(number)}&pass=${encodeURIComponent(pass)}`);
     const data = await response.json();
+    if (data?.success && (!data.user || data.user.number==null || !data.user.name || !data.sessionToken)) {
+      errorEl.textContent='لم يكتمل التحقق من الحساب. أعد تسجيل الدخول.';
+      errorEl.classList.add('show');return;
+    }
     if (data.success) {
       currentUser = {
         sessionToken: data.sessionToken,
@@ -2533,6 +2557,7 @@ function handleLogout(message = 'تم تسجيل الخروج') {
   sessionTimeoutId = null;
   sessionExpiresAt = 0;
   closeSalaryAnalyticsModal();
+  resetSalaryQuery();pendingRequests.clear();monthCache=monthTask=null;
   staffNotices.stop();
   document.querySelectorAll('.modal-overlay.active').forEach(m=>m.classList.remove('active'));
   closeAdminSalaryModal();
@@ -2581,6 +2606,7 @@ function revealApp() {
 }
 
 function hideApp() {
+  resumeLoginMotion();
   document.getElementById('login-page').classList.remove('hidden');
   document.getElementById('app-container').classList.remove('active');
 }
@@ -2748,6 +2774,7 @@ function openSalaryModal() {
 }
 
 function closeSalaryModal() {
+  resetSalaryQuery();
   const m = document.getElementById('salary-modal');
   if (m) m.classList.remove('active');
 }
@@ -2760,18 +2787,17 @@ function closeModalOnOverlay(e) {
 }
 
 async function loadMonths(id) {
+  const owner=currentUser;
   const s = document.getElementById(id);
   if (!s) return;
   s.innerHTML = '<option value="">جاري التحميل...</option>';
   try {
-    let monthsList = getMonthsFromCache();
-    if (!monthsList) {
-      const response = await fetchWithTimeout(webAppUrl + '?action=months');
-      monthsList = await response.json();
-      setMonthsCache(monthsList);
-    }
-    s.innerHTML = '<option value="">اختر الشهر</option>' + monthsList.map(m => `<option value="${m}">${m}</option>`).join('');
+    const monthsList=await listMonths();
+    if(owner!==currentUser)return;
+    s.replaceChildren(new Option(monthsList.length?'اختر الشهر':'لا توجد أشهر متاحة',''),...monthsList.map(m=>new Option(m,m)));
   } catch (e) {
+    if(owner!==currentUser)return;
+
     s.innerHTML = '<option value="">فشل التحميل</option>';
     showToast('فشل تحميل قائمة الأشهر', 'error');
   }
@@ -2779,7 +2805,18 @@ async function loadMonths(id) {
 
 function safeValue(v) { return v === undefined || v === null || v === '' ? '0' : v; }
 
+let salaryJob=0;
+function resetSalaryQuery(){
+  salaryJob++;
+  document.getElementById('salary-result').replaceChildren();
+  document.getElementById('salary-result').style.display='none';
+  document.getElementById('salary-error').style.display='none';
+  const button=document.getElementById('query-btn');
+  if(button.disabled){button.disabled=false;button.textContent='استعلام'}
+}
+document.getElementById('month-select').addEventListener('change',resetSalaryQuery);
 async function querySalary() {
+  const owner=currentUser,job=++salaryJob;
   const m = document.getElementById('month-select').value,
         err = document.getElementById('salary-error'),
         res = document.getElementById('salary-result'),
@@ -2795,12 +2832,15 @@ async function querySalary() {
   
   try {
     const d = await (await fetchWithTimeout(`${webAppUrl}?action=query&month=${encodeURIComponent(m)}&number=${encodeURIComponent(currentUser.number)}&pass=${encodeURIComponent(currentUser.pass)}`)).json();
+    if(job!==salaryJob||owner!==currentUser||document.getElementById('month-select').value!==m)return;
     if (d.error) { err.textContent = d.error; err.style.display = 'block'; return; }
-    renderSalaryResult(d, m, currentUser.name, res);
+    renderSalaryResult(d, m, owner.name, res);
   } catch(e) {
+    if(job!==salaryJob||owner!==currentUser)return;
     err.textContent = 'حدث خطأ في الاتصال أو انتهت المهلة المحددة';
     err.style.display = 'block';
   } finally {
+    if(job!==salaryJob||owner!==currentUser)return;
     btn.disabled = false;
     btn.innerHTML = '<i data-lucide="search"></i><span>استعلام</span>';
     lucide.createIcons();
@@ -3056,7 +3096,7 @@ const payrollReport = (() => {
     for(const key of ['summary','plot','months','notice','point','mix','period','status'])el(key).replaceChildren();
     el('plot').onclick=null;
   }
-  async function load(){
+  async function load(force=false){
     clear();
     const job=token,user=currentUser,who=target;
     if(!who||!user)return;
@@ -3065,7 +3105,7 @@ const payrollReport = (() => {
     el('status').innerHTML='جارٍ تحميل كشوف الرواتب…<progress></progress><span></span>';
     el('refresh').disabled=true;
     try{
-      const list=await (await fetchWithTimeout(webAppUrl+'?action=months',18000)).json();
+      const list=await listMonths(force===true);
       if(stale())return;
       const result=calendar(list);
       if(!result.rows.length)throw Error('empty');
@@ -3123,7 +3163,7 @@ const payrollReport = (() => {
   dialog.oncancel=e=>{e.preventDefault();close()};
   dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}};
   el('close').onclick=close;
-  el('refresh').onclick=load;
+  el('refresh').onclick=()=>load(true);
   el('print').onclick=()=>window.print();
   el('ranges').onclick=e=>{if(e.target.dataset.period!=null){period=Number(e.target.dataset.period);render()}};
   el('types').onclick=e=>{if(e.target.dataset.type){type=e.target.dataset.type;draw()}};
@@ -3965,20 +4005,22 @@ const staffNotices=(()=>{
       $('items').querySelectorAll('details').forEach(d=>d.classList.toggle('unread',unread.has(d.dataset.key)));
     }else cards(onlyUnread?rows.filter(r=>!r.read):rows);
   }
+  let inboxFlight=null;
   async function refresh(loud=false){
     if(!active()||!ready||reading)return;
     const job=++fetchId;
     if(loud){note();$('reload').disabled=true;if(!rows.length)$('items').replaceChildren(make('p','جارٍ تحميل الإشعارات…','nt-empty'))}
-    try{const data=await call('inbox');if(job===fetchId)update(data)}
+    const task=inboxFlight||(inboxFlight=call('inbox'));
+    try{const data=await task;if(job===fetchId)update(data)}
     catch(e){if(job===fetchId&&view==='inbox'&&box.open){note(e.message);if(!rows.length)$('items').replaceChildren()}}
-    finally{if(loud)$('reload').disabled=false}
+    finally{if(inboxFlight===task)inboxFlight=null;if(loud)$('reload').disabled=false}
   }
   let pendingReads=new Set();
   async function mark(ids){
     ids.forEach(id=>pendingReads.add(id));
     if(reading||!pendingReads.size)return;
     const mine=generation;
-    reading=true;fetchId++;
+    reading=true;fetchId++;inboxFlight=null;
     try{
       while(pendingReads.size&&mine===generation){
         const batch=[...pendingReads];pendingReads.clear();
@@ -4280,7 +4322,7 @@ const staffNotices=(()=>{
   $('bell').onclick=()=>open();
   $('manage').onclick=()=>open('compose');
   function stop(){
-    generation++;fetchId++;clearInterval(timer);account=null;rows=[];people=[];device='';pendingReads.clear();requestId='';
+    inboxFlight=null;generation++;fetchId++;clearInterval(timer);account=null;rows=[];people=[];device='';pendingReads.clear();requestId='';
     consented=syncing=reading=onlyUnread=sending=false;
     if(box.open)box.close();
     stopWatch();ready=false;if(gate.open)gate.close();$('admin').style.display='none';$('compose').reset();
