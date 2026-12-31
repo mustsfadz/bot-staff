@@ -1317,7 +1317,7 @@ body:has(#notice-box[open]){overflow:hidden}
 #nt-gate::backdrop{background:#062844a8;backdrop-filter:blur(8px)}
 #nt-gate svg{display:block;box-sizing:content-box;width:30px;height:30px;padding:16px;background:#e0f2fe;color:#036795;margin:0 auto 14px;border-radius:20px}
 #nt-gate h2{font-size:20px;line-height:1.5}
-#nt-reason{font-size:15px;line-height:1.85;margin:10px 0 20px;color:var(--muted-foreground)}
+#nt-reason{white-space:pre-line;font-size:15px;line-height:1.85;margin:10px 0 20px;color:var(--muted-foreground)}
 #nt-gate button{font:700 15px var(--font-main);border-radius:13px;min-height:48px;width:100%;color:white;background:#036795;border:0;cursor:pointer}
 #nt-gate #nt-exit{background:var(--muted);color:var(--foreground);margin-top:9px}
 html:has(:is(#nt-gate,#notice-box)[open]),body:has(#nt-gate[open]){overflow:hidden;overscroll-behavior:none}
@@ -1994,7 +1994,7 @@ html:has(:is(#nt-gate,#notice-box)[open]),body:has(#nt-gate[open]){overflow:hidd
 <!-- صندوق الإشعارات وإدارة الرسائل -->
 <dialog id="nt-gate" dir="rtl" aria-labelledby="nt-required" aria-describedby="nt-reason">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a3 3 0 0 0 4 0"/></svg>
-  <h2 id="nt-required">الإشعارات مطلوبة للدخول</h2>
+  <h2 id="nt-required">تفعيل الإشعارات</h2>
   <p id="nt-reason" role="status"></p>
   <button type="button" id="nt-accept" hidden>تفعيل الإشعارات</button>
   <button type="button" id="nt-exit">تسجيل الخروج</button>
@@ -4019,10 +4019,33 @@ const staffNotices=(()=>{
     timer=setInterval(()=>{check();if(ready&&active()&&!document.hidden)refresh()},90000);
   }
   function stopWatch(){
+    clearTimeout(returnTimer);
     clearTimeout(retryTimer);retryTimer=null;delay=1500;lastAttempt="";
     asking=opting=optingOut=false;
     if(watchPermission)watchPermission.onchange=null;
     watchPermission=null;
+  }
+  const applePhone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let returnTimer;
+  function onReturn(){
+    clearTimeout(returnTimer);
+    if(document.hidden||!active())return;
+    check();
+    // بعض المتصفحات لا تحدّث الإذن فور استعادة التركيز.
+    if(mobile&&gate.open&&!asking){
+      const mine=generation;
+      returnTimer=setTimeout(()=>{
+        if(mine===generation&&gate.open&&!document.hidden&&!asking&&permission()==='granted')check();
+      },850);
+    }
+  }
+  function settingsHelp(){
+    const steps=applePhone
+      ?'افتح إعدادات الآيفون أو الآيباد، ثم «الإشعارات». اختر تطبيق شركة الدعم للمقاولات وفعّل «السماح بالإشعارات».'
+      :/Android/i.test(navigator.userAgent)
+      ?'اضغط مطوّلًا على أيقونة التطبيق، ثم اختر «معلومات التطبيق» و«الإشعارات» واسمح بها. إذا كان الحظر من المتصفح، افتح إعدادات الموقع فيه واسمح بالإشعارات.'
+      :'افتح إعدادات الموقع في المتصفح، ثم اختر «الإشعارات» و«سماح».';
+    promptUser(steps+'\nعُد إلى التطبيق وسنتحقق من الإذن تلقائيًا.','تحقّق الآن',onReturn);
   }
   function trackPermission(){
     const mine=generation;
@@ -4039,7 +4062,7 @@ const staffNotices=(()=>{
   function setup(){
     if(!active()||asking||optingOut)return;
     if(!mobile)enter();
-    if(!installed()&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){
+    if(!installed()&&applePhone){
       promptUser('أضف الموقع إلى الشاشة الرئيسية من قائمة المشاركة في Safari، ثم افتحه من أيقونته على iOS 16.4 أو أحدث.');return;
     }
     if(!('Notification' in window)||!('serviceWorker' in navigator)||!window.isSecureContext){
@@ -4051,9 +4074,9 @@ const staffNotices=(()=>{
       if(mobile&&ready)return leave();
       device='';consented=false;clearTimeout(retryTimer);retryTimer=null;
       if(permission()==='denied'){
-        if(mobile)promptUser('الإشعارات محظورة. فعّل السماح بالإشعارات لهذا التطبيق من إعدادات الهاتف والمتصفح، ثم ارجع إلى التطبيق.','تحقق من الإذن',check);
+        if(mobile)settingsHelp();
         else status('الإشعارات محظورة في المتصفح. يمكنك السماح بها من إعدادات الموقع.','تحقق من الإذن',check);
-      }else if(mobile)promptUser('اسمح بإشعارات الشركة على هاتفك لمتابعة الدخول. سيكتمل تسجيل الهاتف تلقائيًا في الخلفية.','تفعيل الإشعارات',enable);
+      }else if(mobile)promptUser('اسمح بالإشعارات لمتابعة الدخول وتلقّي تعاميم الشركة والتنبيهات المهمة.','تفعيل الإشعارات',enable);
       else status('إشعارات الكمبيوتر اختيارية. يمكنك قراءة الرسائل هنا في أي وقت.','تفعيل الإشعارات',enable);
       return;
     }
@@ -4275,10 +4298,10 @@ const staffNotices=(()=>{
     setup();
     
   }
-  window.addEventListener('focus',check);
-  window.addEventListener('pageshow',check);
+  window.addEventListener('focus',onReturn);
+  window.addEventListener('pageshow',onReturn);
   window.addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&active())open()});
-  document.addEventListener('visibilitychange',()=>{check();if(ready&&active()&&!document.hidden)refresh()});
+  document.addEventListener('visibilitychange',()=>{const wasReady=ready;onReturn();if(wasReady&&ready&&active()&&!document.hidden)refresh()});
   window.addEventListener('online',()=>{if(active())refresh()});
   return {start,stop};
 })();
